@@ -45,10 +45,6 @@ canvas {
   outline: 0;
 }
 
-button {
-  cursor: pointer;
-}
-
 h1,
 h2,
 h3,
@@ -79,18 +75,16 @@ img {
   width: 100%;
 }
 
-button {
-  border: 0;
-  appearance: none;
-  font-family: inherit;
-  cursor: pointer;
-  font-size: 16px;
-  line-height: normal !important;
-}
-
+/* 放進 base layer，才不會蓋過 Tailwind utilities 的 border-* */
 @layer base {
   button {
+    border: 0;
     border-radius: 0;
+    appearance: none;
+    font-family: inherit;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: normal;
   }
 }
 

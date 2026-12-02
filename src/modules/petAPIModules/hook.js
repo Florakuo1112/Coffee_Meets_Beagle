@@ -164,14 +164,12 @@ async function identifyBreedByPhoto({
 const useIdentifyBreed = () => {
   return useMutation({
     mutationFn: identifyBreedByPhoto,
-    meta: { showGlobalLoading: true },
   });
 };
 
 const useCreateAnimalApiPet = () => {
   return useMutation({
     mutationFn: createAnimalApiPet,
-    meta: { showGlobalLoading: true },
   });
 };
 

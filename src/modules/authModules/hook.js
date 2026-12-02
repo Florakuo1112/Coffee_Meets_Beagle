@@ -12,11 +12,25 @@ const useSignInWithPassword = () => {
       if (error) throw error;
       return data;
     },
-    meta: { showGlobalLoading: true },
+  });
+};
+
+const useGetSession = () => {
+  return useQuery({
+    queryKey: ["get", "session"],
+    queryFn: async () => {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      return session;
+    },
+    staleTime: API_LONG_CACHE_TIME,
   });
 };
 
 const useGetUserProfile = () => {
+  const { data: session } = useGetSession();
+
   return useQuery({
     queryKey: ["get", "userProfile"],
     queryFn: async () => {
@@ -34,8 +48,8 @@ const useGetUserProfile = () => {
       if (error) throw error;
       return data;
     },
-    meta: { showGlobalLoading: true },
     staleTime: API_LONG_CACHE_TIME,
+    enabled: !!session,
   });
 };
 
@@ -49,7 +63,6 @@ const useSignUp = () => {
       if (error) throw error;
       return data;
     },
-    meta: { showGlobalLoading: true },
   });
 };
 
@@ -59,21 +72,6 @@ const useSignOut = () => {
       const { error } = await supabase.auth.signOut();
       if (error) throw error;
     },
-    meta: { showGlobalLoading: true },
-  });
-};
-
-const useGetSession = () => {
-  return useQuery({
-    queryKey: ["get", "session"],
-    queryFn: async () => {
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
-      return session;
-    },
-    meta: { showGlobalLoading: true },
-    staleTime: API_LONG_CACHE_TIME,
   });
 };
 

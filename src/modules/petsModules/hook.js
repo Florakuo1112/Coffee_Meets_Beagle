@@ -11,7 +11,20 @@ const useInsertPet = () => {
 
       if (error) throw error;
     },
-    meta: { showGlobalLoading: true },
+  });
+};
+
+const useUpdatePet = () => {
+  return useMutation({
+    mutationFn: async ({ id, ...data }) => {
+      if (!id) throw new Error("無 pet id");
+      const { error } = await supabase
+        .from("pets_information")
+        .update(data)
+        .eq("id", id);
+
+      if (error) throw error;
+    },
   });
 };
 
@@ -31,13 +44,33 @@ const useGetPetsByFosterId = (fosterId) => {
       return data;
     },
     enabled: Boolean(fosterId),
-    meta: { showGlobalLoading: true },
+  });
+};
+
+const useGetPetProfile = (petId) => {
+  return useQuery({
+    queryKey: ["get", "petProfile", petId],
+    queryFn: async () => {
+      if (!petId) throw new Error("無 pet id");
+
+      const { data, error } = await supabase
+        .from("pets_information")
+        .select("*")
+        .eq("id", petId)
+        .single();
+
+      if (error) throw error;
+      return data;
+    },
+    enabled: Boolean(petId),
   });
 };
 
 const petsModulesQuery = {
   insertPet: useInsertPet,
+  updatePet: useUpdatePet,
   getPetsByFosterId: useGetPetsByFosterId,
+  getPetProfile: useGetPetProfile,
 };
 
 export default petsModulesQuery;

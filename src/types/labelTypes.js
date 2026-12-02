@@ -54,3 +54,64 @@ export const dogColorLabel = Object.freeze({
   other: "其他",
   any: "不限",
 });
+
+export const companionshipLabel = Object.freeze({
+  under_2: "2 小時以下",
+  "2_to_4": "2 ~ 4 小時",
+  "4_to_6": "4 ~ 6 小時",
+  over_6: "6 小時以上",
+});
+
+export const budgetLabel = Object.freeze({
+  under_3000: "NT$ 3,000 以下",
+  "3000_5000": "NT$ 3,000 ~ 5,000",
+  "5000_8000": "NT$ 5,000 ~ 8,000",
+  over_8000: "NT$ 8,000 以上",
+});
+
+export const lifestyleTagLabel = Object.freeze({
+  nine_to_five: "朝九晚五",
+  homebody: "宅在家",
+  outdoor: "戶外派",
+  financially_stable: "經濟穩定",
+  has_kids: "有小孩",
+  has_elderly: "有長輩同住",
+  has_resident_cat: "有原住貓",
+  has_resident_dog: "有原住狗",
+  first_time_adopter: "新手飼主",
+  experienced_adopter: "飼養經驗豐富",
+  gentle_patient: "溫柔耐心",
+  remote_worker: "在家工作",
+  frequent_travel: "經常出差／旅行",
+  no_pets_before: "家中尚無寵物",
+});
+
+export const adopterRequirementsLabel = Object.freeze({
+  stable_income: "穩定收入",
+  cat_indoor_only: "貓咪需室內飼養",
+  sterilization_required: "同意完成絕育",
+  return_to_foster: "退養回報",
+  sign_adoption_agreement: "需同意簽署領養切結書",
+  prior_pet_experience: "需有領養寵物經驗",
+  cat_balcony_safety_required: "貓咪居家門窗／陽台需做好防墜安全防護",
+  home_visit_required: "需配合家訪或指定地點互動認識",
+  follow_up_required: "需配合後續追蹤",
+});
+
+export const petStyleTagLabel = Object.freeze({
+  quiet: "安靜",
+  active: "活潑",
+  playful: "愛玩",
+  people_friendly: "親人",
+  independent: "獨立",
+  shy: "害羞",
+  no_aggressive: "不攻擊性",
+  stable_temperament: "個性穩定",
+  dog_and_cat_friendly: "親狗親貓",
+  foodie: "愛吃",
+  chuuni: "中二",
+  no_destructive: "不拆家",
+  destructive: "拆家",
+  curious: "好奇心",
+  tsundere: "傲嬌",
+});

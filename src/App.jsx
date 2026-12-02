@@ -22,21 +22,6 @@ function App() {
     }),
     createRoute({
       getParentRoute: () => rootRoute,
-      path: "/home",
-      component: lazyRouteComponent(() => import("./pages/Home")),
-    }),
-    createRoute({
-      getParentRoute: () => rootRoute,
-      path: "/register",
-      component: lazyRouteComponent(() => import("./pages/Register")),
-    }),
-    createRoute({
-      getParentRoute: () => rootRoute,
-      path: "/login",
-      component: lazyRouteComponent(() => import("./pages/Login")),
-    }),
-    createRoute({
-      getParentRoute: () => rootRoute,
       path: "/profile",
       component: lazyRouteComponent(() => import("./pages/Profile")),
     }),
@@ -44,6 +29,11 @@ function App() {
       getParentRoute: () => rootRoute,
       path: "/foster-dashboard",
       component: lazyRouteComponent(() => import("./pages/FosterDashBoard")),
+    }),
+    createRoute({
+      getParentRoute: () => rootRoute,
+      path: "/explore",
+      component: lazyRouteComponent(() => import("./pages/Explore")),
     }),
     createRoute({
       getParentRoute: () => rootRoute,

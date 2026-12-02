@@ -1,26 +1,40 @@
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Sparkles, User, Menu, X, PawPrint, LogOut } from "lucide-react";
+import useAuthQuery from "modules/authModules/hook";
+import defaultAvatar from "../assets/images/default-avatar.svg";
 
-export default function Header({ user, onSignOut }) {
+export default function Header({ onSignOut }) {
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { data: userProfile } = useAuthQuery.getUserProfile();
+  console.log(userProfile);
 
-  const navLinks = [
+  const adaptNavLinks = [
     {
-      name: "AI 探索毛孩",
+      name: "AI探索毛孩",
       onClick: () => navigate({ to: "/explore" }),
       isHot: true,
     },
-    { name: "契合度分析表", onClick: () => navigate({ to: "/ai-match" }) },
+    { name: "緣分清單", onClick: () => navigate({ to: "/ai-match" }) },
+  ];
+
+  const fosterNavLinks = [
     {
-      name: "送養專區(愛爸愛媽請進)",
+      name: "我的送養清單",
+      onClick: () => navigate({ to: "/foster-dashboard" }),
+    },
+    {
+      name: "領養申請審核列表",
       onClick: () => navigate({ to: "/foster-dashboard" }),
     },
   ];
 
+  const navLinks =
+    userProfile?.role === "foster" ? fosterNavLinks : adaptNavLinks;
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-pink-100 bg-gradient-to-l from-white via-pink-50 to-pink-100/70 backdrop-blur-md transition-all">
+    <header className="sticky top-0 z-50 w-full border-b border-pink-100 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* 1. 左側：品牌 Logo 區 */}
@@ -42,43 +56,44 @@ export default function Header({ user, onSignOut }) {
           </a>
 
           {/* 2. 中間：桌面版導覽連結 */}
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                onClick={link.onClick}
-                className="relative text-sm font-semibold text-slate-600 hover:text-pink-500 transition-colors flex items-center gap-1.5 py-2"
-              >
-                {link.name}
-                {link.isHot && (
-                  <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-50 text-pink-500 border border-pink-200">
-                    <Sparkles className="w-3 h-3" />
-                    AI
-                  </span>
-                )}
-              </a>
-            ))}
-          </nav>
+          {userProfile && (
+            <nav className="hidden md:flex items-center gap-8">
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  onClick={link.onClick}
+                  className="relative text-sm font-semibold text-slate-600 hover:text-pink-500 transition-colors flex items-center gap-1.5 py-2 cursor-pointer"
+                >
+                  {link.isHot && (
+                    <span className="inline-flex items-center gap-0.5 px-1 py-0.5 text-[10px] font-bold text-amber-400">
+                      <Sparkles className="w-3 h-3 fill-current" />
+                    </span>
+                  )}
+                  {link.name}
+                </a>
+              ))}
+            </nav>
+          )}
 
           {/* 3. 右側：會員互動 / CTA 按鈕區 */}
           <div className="hidden md:flex items-center gap-3">
-            {user ? (
+            {userProfile && (
               // 已登入狀態
               <div className="flex items-center gap-3">
                 <a
                   onClick={() => navigate({ to: "/profile" })}
-                  className="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border border-slate-200 hover:border-pink-300 hover:bg-pink-50/50 transition-all"
+                  className="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border border-slate-200 hover:border-pink-300 hover:bg-pink-50/50 transition-all cursor-pointer"
                 >
-                  <img
-                    src={
-                      user.avatar_url ||
-                      "https://api.dicebear.com/7.x/avataaars/svg?seed=Beagle"
-                    }
-                    alt="User Avatar"
-                    className="w-7 h-7 rounded-full object-cover bg-pink-100"
-                  />
+                  <div className="size-7 shrink-0 rounded-full object-cover bg-pink-100 overflow-hidden">
+                    <img
+                      src={userProfile.avatar_url || defaultAvatar}
+                      alt="User Avatar"
+                      className="size-full object-cover"
+                    />
+                  </div>
+
                   <span className="text-sm font-semibold text-slate-700 max-w-[100px] truncate">
-                    {user.name || "認養人檔案"}
+                    {userProfile.display_name || "認養人檔案"}
                   </span>
                 </a>
 
@@ -90,39 +105,24 @@ export default function Header({ user, onSignOut }) {
                   <LogOut className="w-4 h-4" />
                 </button>
               </div>
-            ) : (
-              // 未登入狀態
-              <>
-                <a
-                  onClick={() => navigate({ to: "/login" })}
-                  className="px-4 py-2 text-sm font-semibold text-slate-600 hover:text-pink-500 transition-colors"
-                >
-                  登入
-                </a>
-                <a
-                  onClick={() => navigate({ to: "/register" })}
-                  className="px-5 py-2.5 text-sm font-bold text-white bg-pink-500 hover:bg-pink-600 active:scale-95 rounded-full shadow-md shadow-pink-500/25 transition-all flex items-center gap-1.5"
-                >
-                  <Sparkles className="w-4 h-4" />
-                  免費註冊
-                </a>
-              </>
             )}
           </div>
 
           {/* 手機版漢堡選單按鈕 */}
-          <div className="flex items-center md:hidden">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-slate-600 hover:text-pink-500 hover:bg-pink-50 transition-colors"
-            >
-              {mobileMenuOpen ? (
-                <X className="w-6 h-6" />
-              ) : (
-                <Menu className="w-6 h-6" />
-              )}
-            </button>
-          </div>
+          {userProfile && (
+            <div className="flex items-center md:hidden">
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="p-2 rounded-xl text-slate-600 hover:text-pink-500 hover:bg-pink-50 transition-colors"
+              >
+                {mobileMenuOpen ? (
+                  <X className="w-6 h-6" />
+                ) : (
+                  <Menu className="w-6 h-6" />
+                )}
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
@@ -133,7 +133,7 @@ export default function Header({ user, onSignOut }) {
             <a
               key={link.name}
               onClick={link.onClick}
-              className="flex items-center justify-between px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:text-pink-500 hover:bg-pink-50 transition-colors"
+              className="flex items-center justify-between px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:text-pink-500 hover:bg-pink-50 transition-colors cursor-pointer"
             >
               <span>{link.name}</span>
               {link.isHot && (
@@ -145,11 +145,11 @@ export default function Header({ user, onSignOut }) {
           ))}
 
           <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
-            {user ? (
+            {userProfile && (
               <>
                 <a
                   onClick={() => navigate({ to: "/profile" })}
-                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-pink-50"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-pink-50 cursor-pointer"
                 >
                   <User className="w-5 h-5 text-pink-500" />
                   編輯個人與理想寵物條件
@@ -162,21 +162,6 @@ export default function Header({ user, onSignOut }) {
                   登出帳號
                 </button>
               </>
-            ) : (
-              <div className="grid grid-cols-2 gap-2 pt-1">
-                <a
-                  onClick={() => navigate({ to: "/login" })}
-                  className="py-2.5 text-center text-sm font-bold text-pink-500 bg-pink-50 rounded-xl"
-                >
-                  登入
-                </a>
-                <a
-                  onClick={() => navigate({ to: "/register" })}
-                  className="py-2.5 text-center text-sm font-bold text-white bg-pink-500 rounded-xl shadow-sm"
-                >
-                  免費註冊
-                </a>
-              </div>
             )}
           </div>
         </div>

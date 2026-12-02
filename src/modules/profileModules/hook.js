@@ -7,7 +7,6 @@ const useInsertProfile = () => {
       const { error } = await supabase.from("profiles").insert(data);
       if (error) throw error;
     },
-    meta: { showGlobalLoading: true },
   });
 };
 
@@ -23,7 +22,6 @@ const useUpdateProfile = () => {
 
       if (error) throw error;
     },
-    meta: { showGlobalLoading: true },
   });
 };
 

@@ -6,22 +6,15 @@ import {
   useIsMutating,
   useQueryClient,
 } from "@tanstack/react-query";
-
 import useAuthQuery from "modules/authModules/hook";
-
 import Header from "../components/Header.jsx";
 import Loading from "../components/Loading.jsx";
 
 function Layout() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const isFetching = useIsFetching({
-    predicate: (query) => query.meta?.showGlobalLoading,
-  });
-  const isMutating = useIsMutating({
-    predicate: (mutation) => mutation.meta?.showGlobalLoading,
-  });
-  const { data: session } = useAuthQuery.getSession();
+  const isFetching = useIsFetching();
+  const isMutating = useIsMutating();
   const { mutateAsync: signOut } = useAuthQuery.signOut();
 
   useEffect(() => {
@@ -47,7 +40,7 @@ function Layout() {
       await signOut();
       queryClient.setQueryData(["get", "session"], null);
       queryClient.removeQueries({ queryKey: ["get", "userProfile"] });
-      navigate({ to: "/login" });
+      navigate({ to: "/" });
     } catch (error) {
       console.error("登出失敗:", error.message);
       alert("登出失敗：" + error.message);
@@ -55,8 +48,8 @@ function Layout() {
   };
 
   return (
-    <div className="relative">
-      <Header user={session?.user ?? null} onSignOut={handleSignOut} />
+    <div className="relative min-h-screen bg-[#FAF7F5]">
+      <Header onSignOut={handleSignOut} />
       {Boolean(isFetching || isMutating) && <Loading />}
       <main>
         <Outlet />
