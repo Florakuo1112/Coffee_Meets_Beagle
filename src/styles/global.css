@@ -112,3 +112,16 @@ table {
   justify-content: center;
   border-radius: 5px;
 }
+
+@keyframes dash-run {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 8px 0;
+  }
+}
+
+.animate-dash-run {
+  animation: dash-run 0.7s linear infinite;
+}

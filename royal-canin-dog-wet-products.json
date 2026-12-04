@@ -1,0 +1,692 @@
+[
+  {
+    "species": "dog",
+    "food_type": "wet",
+    "min_age_months": "2.00",
+    "max_age_months": "10.00",
+    "recommended_wet_code": null,
+    "breed": "不限",
+    "code": "MNPW",
+    "name": "MNPW 小型幼犬主食濕糧",
+    "life_stage": "kitten_puppy",
+    "age_description": "餵食表列2至10個月、成犬體重10公斤以下的小型幼犬",
+    "features": "MNPW 小型幼犬主食濕糧，專為小型犬幼犬打造，富含高品質蛋白與必需脂肪酸，支持幼犬的大腦發育，額外添加維生素E與C，維護免疫系統的發展。適合幼犬乳牙的柔軟質地與口感。",
+    "feeding_guide": {
+      "note": "官方表只有乾濕換餵，沒有只餵濕糧的欄位。乾糧寫皇家幼犬專用乾糧，未標型號。",
+      "wet_only": [],
+      "mixed_feeding": {
+        "schedule": [
+          {
+            "age_months": 2,
+            "expected_adult_weight_kg": 2,
+            "daily_dry_g": "28",
+            "wet_packs_per_day": 1
+          },
+          {
+            "age_months": 2,
+            "expected_adult_weight_kg": 5,
+            "daily_dry_g": "72",
+            "wet_packs_per_day": 1
+          },
+          {
+            "age_months": 2,
+            "expected_adult_weight_kg": 10,
+            "daily_dry_g": "126",
+            "wet_packs_per_day": 1
+          },
+          {
+            "age_months": 4,
+            "expected_adult_weight_kg": 2,
+            "daily_dry_g": "35",
+            "wet_packs_per_day": 1
+          },
+          {
+            "age_months": 4,
+            "expected_adult_weight_kg": 5,
+            "daily_dry_g": "89",
+            "wet_packs_per_day": 1
+          },
+          {
+            "age_months": 4,
+            "expected_adult_weight_kg": 10,
+            "daily_dry_g": "162",
+            "wet_packs_per_day": 1
+          },
+          {
+            "age_months": 6,
+            "expected_adult_weight_kg": 2,
+            "daily_dry_g": "27",
+            "wet_packs_per_day": 1
+          },
+          {
+            "age_months": 6,
+            "expected_adult_weight_kg": 5,
+            "daily_dry_g": "79",
+            "wet_packs_per_day": 1
+          },
+          {
+            "age_months": 6,
+            "expected_adult_weight_kg": 10,
+            "daily_dry_g": "164",
+            "wet_packs_per_day": 1
+          },
+          {
+            "age_months": 8,
+            "expected_adult_weight_kg": 2,
+            "daily_dry_g": "19",
+            "wet_packs_per_day": 1
+          },
+          {
+            "age_months": 8,
+            "expected_adult_weight_kg": 5,
+            "daily_dry_g": "59",
+            "wet_packs_per_day": 1
+          },
+          {
+            "age_months": 8,
+            "expected_adult_weight_kg": 10,
+            "daily_dry_g": "129",
+            "wet_packs_per_day": 1
+          },
+          {
+            "age_months": 10,
+            "expected_adult_weight_kg": 2,
+            "daily_dry_g": "18",
+            "wet_packs_per_day": 1
+          },
+          {
+            "age_months": 10,
+            "expected_adult_weight_kg": 5,
+            "daily_dry_g": "57",
+            "wet_packs_per_day": 1
+          },
+          {
+            "age_months": 10,
+            "expected_adult_weight_kg": 10,
+            "daily_dry_g": "112",
+            "wet_packs_per_day": 1
+          }
+        ],
+        "dry_product_code": null,
+        "dry_product_name": "皇家幼犬專用乾糧",
+        "wet_packs_per_day": 1
+      }
+    },
+    "packages": [
+      {
+        "package_type": "bag",
+        "weight_g": 85,
+        "price_twd": 62,
+        "price_per_g": 0.729
+      }
+    ]
+  },
+  {
+    "species": "dog",
+    "food_type": "wet",
+    "min_age_months": "1.00",
+    "max_age_months": "2.00",
+    "recommended_wet_code": null,
+    "breed": "不限",
+    "code": "STM",
+    "name": "STM 離乳犬與母犬主食濕糧",
+    "life_stage": "kitten_puppy",
+    "age_description": "1至2個月斷奶幼犬適用。產品亦適用哺乳期母犬，母犬不受2個月上限限制。餵食表從3週開始，且只列預期成犬體重4至5公斤。母犬餵食量未刊在濕糧表。",
+    "features": "STM 離乳犬與母犬主食濕糧，專為哺乳期母犬及1至2個月斷奶幼犬設計，富含易吸收消化的蛋白質與維生素，支持免疫系統發育與消化道健康。柔軟細緻質地幫助幼犬轉換固體食物。",
+    "feeding_guide": {
+      "note": "1罐為195公克。表內數字是每日罐數，頁面欄名寫濕糧(包)。",
+      "wet_only": [
+        {
+          "age_weeks": "3-4",
+          "expected_adult_weight_kg": "4-5",
+          "daily_cans": "1/4"
+        },
+        {
+          "age_weeks": "4-5",
+          "expected_adult_weight_kg": "4-5",
+          "daily_cans": "2/4"
+        },
+        {
+          "age_weeks": "5-6",
+          "expected_adult_weight_kg": "4-5",
+          "daily_cans": "1+1/4"
+        },
+        {
+          "age_weeks": "6-7",
+          "expected_adult_weight_kg": "4-5",
+          "daily_cans": "1+2/4"
+        },
+        {
+          "age_weeks": "7-8",
+          "expected_adult_weight_kg": "4-5",
+          "daily_cans": "2"
+        }
+      ],
+      "mixed_feeding": {
+        "schedule": [
+          {
+            "note": "此濕糧頁未提供乾濕換餵數據",
+            "daily_dry_g": null
+          }
+        ],
+        "dry_product_code": null,
+        "dry_product_name": null,
+        "wet_packs_per_day": 0
+      }
+    },
+    "packages": [
+      {
+        "package_type": "can",
+        "weight_g": 195,
+        "price_twd": 71,
+        "price_per_g": 0.364
+      }
+    ]
+  },
+  {
+    "species": "dog",
+    "food_type": "wet",
+    "min_age_months": "8.00",
+    "max_age_months": null,
+    "recommended_wet_code": null,
+    "breed": "博美犬",
+    "code": "PAW",
+    "name": "PAW 博美犬主食濕糧",
+    "life_stage": "adult",
+    "age_description": "8月齡以上博美成犬適用",
+    "features": "呵護關節，富含EPA與DHA及合宜礦物質。量身訂製肉泥狀慕斯。維持皮膚健康並養護亮澤毛髮。優質蛋白質與纖維幫助腸道健康順暢。",
+    "feeding_guide": {
+      "wet_only": [
+        {
+          "weight_kg": 1,
+          "daily_wet_packs": "1+1/2"
+        },
+        {
+          "weight_kg": 2,
+          "daily_wet_packs": "2"
+        },
+        {
+          "weight_kg": 3,
+          "daily_wet_packs": "3"
+        }
+      ],
+      "mixed_feeding": {
+        "schedule": [
+          {
+            "note": "此配方官方建議表無提供乾濕換餵數據",
+            "daily_dry_g": null
+          }
+        ],
+        "dry_product_code": null,
+        "dry_product_name": null,
+        "wet_packs_per_day": 0
+      }
+    },
+    "packages": [
+      {
+        "package_type": "bag",
+        "weight_g": 85,
+        "price_twd": 53,
+        "price_per_g": 0.624
+      }
+    ]
+  },
+  {
+    "species": "dog",
+    "food_type": "wet",
+    "min_age_months": null,
+    "max_age_months": null,
+    "recommended_wet_code": null,
+    "breed": "臘腸犬",
+    "code": "DSW",
+    "name": "DSW 臘腸犬主食濕糧",
+    "life_stage": "adult",
+    "age_description": "臘腸成犬適用。產品頁未印起始月齡。",
+    "features": "臘腸犬主食濕糧，專為臘腸成犬需求量身訂製，絕佳口感與細緻質地。以精準營養守護臘腸犬的關節與骨骼健康，維持肌肉與健康體態。",
+    "feeding_guide": {
+      "wet_only": [
+        {
+          "weight_kg": 4,
+          "daily_wet_packs": "3+1/2"
+        },
+        {
+          "weight_kg": 6,
+          "daily_wet_packs": "5"
+        },
+        {
+          "weight_kg": 8,
+          "daily_wet_packs": "6"
+        }
+      ],
+      "mixed_feeding": {
+        "schedule": [
+          {
+            "weight_kg": 4,
+            "daily_dry_g": "61",
+            "wet_packs_per_day": 1
+          },
+          {
+            "weight_kg": 6,
+            "daily_dry_g": "90",
+            "wet_packs_per_day": 1
+          },
+          {
+            "weight_kg": 8,
+            "daily_dry_g": "118",
+            "wet_packs_per_day": 1
+          }
+        ],
+        "dry_product_code": "DSA",
+        "dry_product_name": "臘腸成犬專用乾糧 DSA",
+        "wet_packs_per_day": 1
+      }
+    },
+    "packages": [
+      {
+        "package_type": "bag",
+        "weight_g": 85,
+        "price_twd": 53,
+        "price_per_g": 0.624
+      }
+    ]
+  },
+  {
+    "species": "dog",
+    "food_type": "wet",
+    "min_age_months": null,
+    "max_age_months": null,
+    "recommended_wet_code": null,
+    "breed": "貴賓犬",
+    "code": "PDW",
+    "name": "PDW 貴賓犬主食濕糧",
+    "life_stage": "adult",
+    "age_description": "貴賓成犬適用。產品頁未印起始月齡。",
+    "features": "貴賓犬主食濕糧，專為貴賓成犬設計，滿足貴賓犬的適口性，質地細緻。獨家配方維持貴賓犬毛髮亮麗與健康，支持肌肉發展與健康體態。",
+    "feeding_guide": {
+      "wet_only": [
+        {
+          "weight_kg": 3,
+          "daily_wet_packs": "3"
+        },
+        {
+          "weight_kg": 6,
+          "daily_wet_packs": "5"
+        },
+        {
+          "weight_kg": 10,
+          "daily_wet_packs": "7"
+        }
+      ],
+      "mixed_feeding": {
+        "note": "3公斤的換餵是每日半包濕糧加50公克乾糧。",
+        "schedule": [
+          {
+            "weight_kg": 3,
+            "daily_dry_g": "50",
+            "wet_packs_per_day": 0.5
+          },
+          {
+            "weight_kg": 6,
+            "daily_dry_g": "81",
+            "wet_packs_per_day": 1
+          },
+          {
+            "weight_kg": 10,
+            "daily_dry_g": "127",
+            "wet_packs_per_day": 1
+          }
+        ],
+        "dry_product_code": "PDA",
+        "dry_product_name": "貴賓成犬專用乾糧 PDA",
+        "wet_packs_per_day": null
+      }
+    },
+    "packages": [
+      {
+        "package_type": "bag",
+        "weight_g": 85,
+        "price_twd": 53,
+        "price_per_g": 0.624
+      }
+    ]
+  },
+  {
+    "species": "dog",
+    "food_type": "wet",
+    "min_age_months": null,
+    "max_age_months": null,
+    "recommended_wet_code": null,
+    "breed": "不限",
+    "code": "DMW",
+    "name": "DMW 皮膚保健犬主食濕糧",
+    "life_stage": "adult",
+    "age_description": "所有體型成犬適用。產品頁未印起始月齡。",
+    "features": "DMW 皮膚保健犬主食濕糧，優質蛋白質與Omega-3、Omega-6，幫助維持皮毛健康並支持皮膚屏障。濕糧質地易於咀嚼與消化，可與同款乾糧搭配餵食。",
+    "feeding_guide": {
+      "wet_only": [
+        {
+          "weight_kg": 5,
+          "daily_wet_packs": "4"
+        },
+        {
+          "weight_kg": 10,
+          "daily_wet_packs": "7"
+        },
+        {
+          "weight_kg": 20,
+          "daily_wet_packs": "11+1/2"
+        }
+      ],
+      "mixed_feeding": {
+        "schedule": [
+          {
+            "note": "頁面寫可與同款乾糧換餵，未標型號，也未刊出換餵克數",
+            "daily_dry_g": null
+          }
+        ],
+        "dry_product_code": null,
+        "dry_product_name": null,
+        "wet_packs_per_day": 0
+      }
+    },
+    "packages": [
+      {
+        "package_type": "bag",
+        "weight_g": 85,
+        "price_twd": 53,
+        "price_per_g": 0.624
+      }
+    ]
+  },
+  {
+    "species": "dog",
+    "food_type": "wet",
+    "min_age_months": null,
+    "max_age_months": null,
+    "recommended_wet_code": null,
+    "breed": "不限",
+    "code": "LWW",
+    "name": "LWW 體重控制犬主食濕糧",
+    "life_stage": "adult",
+    "age_description": "所有體型成犬適用。產品頁未印起始月齡。",
+    "features": "低脂配方，有助管理體重和維持理想體態。頁面寫可與同款乾糧乾濕換餵。",
+    "feeding_guide": {
+      "wet_only": [
+        {
+          "weight_kg": 5,
+          "daily_wet_packs": "5+1/2"
+        },
+        {
+          "weight_kg": 10,
+          "daily_wet_packs": "9"
+        },
+        {
+          "weight_kg": 20,
+          "daily_wet_packs": "15"
+        }
+      ],
+      "mixed_feeding": {
+        "schedule": [
+          {
+            "note": "頁面寫可與同款乾糧換餵，未標型號，也未刊出換餵克數",
+            "daily_dry_g": null
+          }
+        ],
+        "dry_product_code": null,
+        "dry_product_name": null,
+        "wet_packs_per_day": 0
+      }
+    },
+    "packages": [
+      {
+        "package_type": "bag",
+        "weight_g": 85,
+        "price_twd": 53,
+        "price_per_g": 0.624
+      }
+    ]
+  },
+  {
+    "species": "dog",
+    "food_type": "wet",
+    "min_age_months": null,
+    "max_age_months": null,
+    "recommended_wet_code": null,
+    "breed": "不限",
+    "code": "DGW",
+    "name": "DGW 腸胃保健犬主食濕糧",
+    "life_stage": "adult",
+    "age_description": "所有體型成犬適用。產品頁未印起始月齡。",
+    "features": "DGW 腸胃保健犬主食濕糧，精準均衡營養配方，專為腸胃敏感犬設計，維護消化道機能，維持理想的糞便狀態。亦可搭配腸胃保健乾糧。",
+    "feeding_guide": {
+      "wet_only": [
+        {
+          "weight_kg": 5,
+          "daily_wet_packs": "4+1/2"
+        },
+        {
+          "weight_kg": 10,
+          "daily_wet_packs": "7+1/2"
+        },
+        {
+          "weight_kg": 20,
+          "daily_wet_packs": "12+1/2"
+        }
+      ],
+      "mixed_feeding": {
+        "schedule": [
+          {
+            "note": "頁面寫可搭配腸胃保健乾糧，未標型號，也未刊出換餵克數",
+            "daily_dry_g": null
+          }
+        ],
+        "dry_product_code": null,
+        "dry_product_name": "腸胃保健乾糧",
+        "wet_packs_per_day": 0
+      }
+    },
+    "packages": [
+      {
+        "package_type": "bag",
+        "weight_g": 85,
+        "price_twd": 53,
+        "price_per_g": 0.624
+      }
+    ]
+  },
+  {
+    "species": "dog",
+    "food_type": "wet",
+    "min_age_months": null,
+    "max_age_months": null,
+    "recommended_wet_code": null,
+    "breed": "不限",
+    "code": "UW",
+    "name": "UW 泌尿道保健犬主食濕糧",
+    "life_stage": "adult",
+    "age_description": "所有體型成犬適用。產品頁未印起始月齡。",
+    "features": "精準均衡營養配方，專為泌尿道系統健康設計，可幫助尿液酸鹼值以及礦物質平衡。",
+    "feeding_guide": {
+      "wet_only": [
+        {
+          "weight_kg": 2,
+          "daily_wet_packs": "2"
+        },
+        {
+          "weight_kg": 4,
+          "daily_wet_packs": "3+1/2"
+        },
+        {
+          "weight_kg": 10,
+          "daily_wet_packs": "7+1/2"
+        }
+      ],
+      "mixed_feeding": {
+        "schedule": [
+          {
+            "note": "此配方官方建議表無提供乾濕換餵數據",
+            "daily_dry_g": null
+          }
+        ],
+        "dry_product_code": null,
+        "dry_product_name": null,
+        "wet_packs_per_day": 0
+      }
+    },
+    "packages": [
+      {
+        "package_type": "bag",
+        "weight_g": 85,
+        "price_twd": 53,
+        "price_per_g": 0.624
+      }
+    ]
+  },
+  {
+    "species": "dog",
+    "food_type": "wet",
+    "min_age_months": null,
+    "max_age_months": null,
+    "recommended_wet_code": null,
+    "breed": "吉娃娃",
+    "code": "CHW",
+    "name": "CHW 吉娃娃主食濕糧",
+    "life_stage": "adult",
+    "age_description": "吉娃娃成犬適用。產品頁未印起始月齡。",
+    "features": "吉娃娃主食濕糧，專為吉娃娃成犬需求打造，細膩口感與風味滿足吉娃娃的挑食問題。精準營養有助於維持毛髮亮麗健康，幫助維持消化道健康。",
+    "feeding_guide": {
+      "note": "乾濕換餵都是每日半包濕糧加下列乾糧。",
+      "wet_only": [
+        {
+          "weight_kg": 1,
+          "daily_wet_packs": "1+1/2"
+        },
+        {
+          "weight_kg": 2,
+          "daily_wet_packs": "2+1/2"
+        },
+        {
+          "weight_kg": 3,
+          "daily_wet_packs": "3"
+        }
+      ],
+      "mixed_feeding": {
+        "schedule": [
+          {
+            "weight_kg": 1,
+            "daily_dry_g": "17",
+            "wet_packs_per_day": 0.5
+          },
+          {
+            "weight_kg": 2,
+            "daily_dry_g": "37",
+            "wet_packs_per_day": 0.5
+          },
+          {
+            "weight_kg": 3,
+            "daily_dry_g": "54",
+            "wet_packs_per_day": 0.5
+          }
+        ],
+        "dry_product_code": "CHA",
+        "dry_product_name": "吉娃娃成犬專用乾糧 CHA",
+        "wet_packs_per_day": 0.5
+      }
+    },
+    "packages": [
+      {
+        "package_type": "bag",
+        "weight_g": 85,
+        "price_twd": 53,
+        "price_per_g": 0.624
+      }
+    ]
+  },
+  {
+    "species": "dog",
+    "food_type": "wet",
+    "min_age_months": "96.00",
+    "max_age_months": null,
+    "recommended_wet_code": null,
+    "breed": "不限",
+    "code": "MN+12W",
+    "name": "MN+12W 小型老犬主食濕糧",
+    "life_stage": "senior",
+    "age_description": "8歲以上、體重10公斤及以下適用",
+    "features": "MN+12W 小型老犬主食濕糧，專為8歲以上、體重10公斤以下的犬隻設計，含適宜卡路里滿足能量需求，均衡營養維持骨骼健康，富含EPA/DHA與綜合維生素。",
+    "feeding_guide": {
+      "wet_only": [
+        {
+          "weight_kg": 2,
+          "daily_wet_packs": "2+1/2"
+        },
+        {
+          "weight_kg": 4,
+          "daily_wet_packs": "4"
+        },
+        {
+          "weight_kg": 5,
+          "daily_wet_packs": "4+1/2"
+        },
+        {
+          "weight_kg": 6,
+          "daily_wet_packs": "5"
+        },
+        {
+          "weight_kg": 8,
+          "daily_wet_packs": "6+1/2"
+        },
+        {
+          "weight_kg": 10,
+          "daily_wet_packs": "7+1/2"
+        }
+      ],
+      "mixed_feeding": {
+        "note": "換餵為每日1包濕糧加下列乾糧。頁面未標乾糧型號。",
+        "schedule": [
+          {
+            "weight_kg": 2,
+            "daily_dry_g": "27",
+            "wet_packs_per_day": 1
+          },
+          {
+            "weight_kg": 4,
+            "daily_dry_g": "60",
+            "wet_packs_per_day": 1
+          },
+          {
+            "weight_kg": 5,
+            "daily_dry_g": "75",
+            "wet_packs_per_day": 1
+          },
+          {
+            "weight_kg": 6,
+            "daily_dry_g": "89",
+            "wet_packs_per_day": 1
+          },
+          {
+            "weight_kg": 8,
+            "daily_dry_g": "115",
+            "wet_packs_per_day": 1
+          },
+          {
+            "weight_kg": 10,
+            "daily_dry_g": "140",
+            "wet_packs_per_day": 1
+          }
+        ],
+        "dry_product_code": null,
+        "dry_product_name": null,
+        "wet_packs_per_day": 1
+      }
+    },
+    "packages": [
+      {
+        "package_type": "bag",
+        "weight_g": 85,
+        "price_twd": 53,
+        "price_per_g": 0.624
+      }
+    ]
+  }
+]

@@ -31,6 +31,7 @@ const defaultFormData = {
   color_pattern: "yellow_brown",
   gender: "",
   age: "",
+  age_months: "",
   neutered: false,
   personality: [],
   image_url: [],
@@ -70,6 +71,7 @@ function petToFormData(pet) {
     color_pattern: colorForSpecies(species, pet.color_pattern || ""),
     gender: pet.gender || "",
     age: pet.age ?? "",
+    age_months: pet.age_months ?? "",
     neutered: Boolean(pet.neutered),
     personality: Array.isArray(pet.personality) ? pet.personality : [],
     image_url: Array.isArray(pet.image_url)
@@ -296,6 +298,8 @@ function CreateMyPet({ pet = null, onClose }) {
             : null,
         gender: formData.gender || null,
         age: formData.age === "" ? null : Number(formData.age),
+        age_months:
+          formData.age_months === "" ? null : Number(formData.age_months),
         weight_kg:
           formData.weight_kg === "" ? null : Number(formData.weight_kg),
         neutered: Boolean(formData.neutered),
@@ -316,7 +320,10 @@ function CreateMyPet({ pet = null, onClose }) {
       await queryClient.invalidateQueries({ queryKey: ["get", "pets"] });
       onClose?.();
     } catch (saveError) {
-      console.error(isEditing ? "更新浪浪失敗:" : "新增浪浪失敗:", saveError.message);
+      console.error(
+        isEditing ? "更新浪浪失敗:" : "新增浪浪失敗:",
+        saveError.message,
+      );
       alert((isEditing ? "更新失敗：" : "新增失敗：") + saveError.message);
     } finally {
       setIsSaving(false);
@@ -536,6 +543,20 @@ function CreateMyPet({ pet = null, onClose }) {
               </div>
 
               <div>
+                <label className={labelClass}>年齡（月）</label>
+                <input
+                  type="number"
+                  min="0"
+                  value={formData.age_months}
+                  onChange={(e) =>
+                    setFormData({ ...formData, age_months: e.target.value })
+                  }
+                  placeholder="例如：2"
+                  className={fieldClass}
+                />
+              </div>
+
+              <div>
                 <label className={labelClass}>體重（kg）</label>
                 <input
                   type="number"
@@ -642,11 +663,7 @@ function CreateMyPet({ pet = null, onClose }) {
             disabled={uploading || isSaving}
             className="w-full rounded-xl bg-pink-500 p-3 font-bold text-white transition hover:bg-pink-600 disabled:opacity-60"
           >
-            {isSaving
-              ? "儲存中..."
-              : isEditing
-                ? "儲存變更"
-                : "新增浪浪資料"}
+            {isSaving ? "儲存中..." : isEditing ? "儲存變更" : "新增浪浪資料"}
           </button>
 
           <button

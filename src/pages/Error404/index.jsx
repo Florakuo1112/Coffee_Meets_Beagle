@@ -10,8 +10,7 @@ function Error404() {
           id="title"
         >
           4
-          <Frown className="mx-1 h-[50px] w-[50px]" />
-          4
+          <Frown className="mx-1 h-[50px] w-[50px]" />4
         </div>
 
         <div className="desc">

@@ -177,9 +177,14 @@ function PetCard({ pet, onEdit }) {
             />
             <Field label="性別" value={labelOf(genderLabel, pet.gender)} />
             <Field
-              label="年齡（歲）"
-              value={pet.age == null ? "尚未填寫" : `${pet.age} 歲`}
+              label="年齡"
+              value={
+                pet.age == null && pet.age_months == null
+                  ? "尚未填寫"
+                  : `${pet.age ? `${pet.age} 歲` : "0歲"} ${pet.age_months ? `${pet.age_months} 個月` : ""}`
+              }
             />
+
             <Field
               label="體重（kg）"
               value={

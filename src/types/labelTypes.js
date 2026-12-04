@@ -115,3 +115,19 @@ export const petStyleTagLabel = Object.freeze({
   curious: "好奇心",
   tsundere: "傲嬌",
 });
+
+export const profileSectionLabel = Object.freeze({
+  residentCondition: "居住環境與安全防護",
+  careCondition: "陪伴時間與照護準備",
+  personality: "個性與生活風格",
+});
+
+export const profileLabel = Object.freeze({
+  region: "居住地區",
+  hasBalconyProtection: "防墜安全",
+  housingType: "居住型態",
+  dailyCompanionshipTime: "每日可陪伴時間",
+  experienceYears: "領養寵物經驗",
+  monthlyBudget: "每月預算",
+  notes: "自我介紹或對毛孩的期望",
+});
