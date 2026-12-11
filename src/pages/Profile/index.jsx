@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import useAuthQuery from "modules/authModules/hook";
-import LoadingFallback from "components/Loading";
+import LoadingFallback from "components/LoadingFallBack";
 import Popup from "components/Popup";
 import EditProfile from "./EditProfile";
 import ViewProfile from "./ViewProfile";

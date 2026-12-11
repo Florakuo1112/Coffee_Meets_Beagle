@@ -8,7 +8,7 @@ import petAPIModulesQuery from "modules/petAPIModules/hook";
 import useAuthQuery from "modules/authModules/hook";
 
 import { uploadImage } from "utils/uploadImage";
-import LoadingFallback from "components/Loading";
+import LoadingFallback from "components/LoadingFallBack";
 import Popup from "components/Popup";
 import NoPhoto from "components/NoPhoto";
 

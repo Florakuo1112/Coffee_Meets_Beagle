@@ -1,4 +1,4 @@
-import LoadingFallback from "components/Loading";
+import LoadingFallback from "components/LoadingFallBack";
 import useAuthQuery from "modules/authModules/hook";
 import { useNavigate } from "@tanstack/react-router";
 import { PencilSparkles } from "lucide-react";

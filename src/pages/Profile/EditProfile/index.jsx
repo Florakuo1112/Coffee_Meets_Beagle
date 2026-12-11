@@ -6,7 +6,7 @@ import useAuthQuery from "modules/authModules/hook";
 import profileModulesQuery from "modules/profileModules/hook";
 
 import { uploadImage } from "utils/uploadImage";
-import LoadingFallback from "components/Loading";
+import LoadingFallback from "components/LoadingFallBack";
 import Popup from "components/Popup";
 
 import {

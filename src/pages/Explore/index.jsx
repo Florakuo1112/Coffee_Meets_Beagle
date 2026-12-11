@@ -2,11 +2,13 @@ import { useState, useMemo } from "react";
 import { supabase } from "utils/supabaseClient";
 import useAuthQuery from "modules/authModules/hook";
 import matchesModulesQuery from "modules/matchesModules/hook";
+import petsModulesQuery from "modules/petsModules/hook";
 import ProfileReminderCard from "components/ProfileReminderCard";
 import ExploreCard from "components/ExploreCard";
 import MatchedPetCard from "components/MatchedPetCard";
 import MatchReport from "components/MatchReport";
-
+import MatchedCompleteCard from "components/MatchedCompleteCard";
+import Popup from "components/Popup";
 import { companionshipLabel } from "types/labelTypes";
 
 const requiredFieldsMap = {
@@ -27,6 +29,7 @@ function Explore() {
   const { data: userProfile, isLoading: isUserProfileLoading } =
     useAuthQuery.getUserProfile();
   const { mutate: insertMatch } = matchesModulesQuery.insertMatch();
+  const { mutate: insertPetDecision } = petsModulesQuery.insertPetDecision();
   const [matchedPets, setMatchedPets] = useState([]);
   const [showReport, setShowReport] = useState(false);
   const [report, setReport] = useState(null);
@@ -35,6 +38,7 @@ function Explore() {
   const [currentPetIndex, setCurrentPetIndex] = useState(0);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [isMatching, setIsMatching] = useState(false);
+  const [isMatchComplete, setIsMatchComplete] = useState(false);
 
   const matchingPet = async () => {
     if (!userProfile) {
@@ -64,10 +68,15 @@ function Explore() {
         : Array.isArray(data)
           ? data
           : [];
+      if (!list.length) {
+        setErrorMessage("目前沒有適合的毛孩");
+        return;
+      }
       setMatchedPets(list);
       setCurrentPetIndex(0);
-      setHasMatched(list.length > 0);
-      if (!list.length) setErrorMessage("目前沒有適合的毛孩");
+      setHasMatched(true);
+      setIsMatchComplete(false);
+
       console.log("AI 配對結果：", list);
     } finally {
       setIsMatching(false);
@@ -79,7 +88,10 @@ function Explore() {
       setErrorMessage("資料尚未載入完成");
       return;
     }
-
+    if (report) {
+      setShowReport(true);
+      return;
+    }
     setIsAnalyzing(true);
     setErrorMessage("");
     try {
@@ -102,16 +114,54 @@ function Explore() {
       }
 
       setReport(data?.report ?? data);
-      insertMatch({
-        adopter_id: userProfile.id,
-        pet_id: selectedPet.id, // 或 pet_id
-        ai_report: data?.report ?? data, // 若表有這個欄位
-      });
       setShowReport(true);
       console.log("AI 評估報告：", data?.report ?? data);
     } finally {
       setIsAnalyzing(false);
     }
+  };
+
+  const likeCurrentPet = async (intro, lineId) => {
+    if (!userProfile || !report || !matchedPets[currentPetIndex]?.pet_id) {
+      setErrorMessage("資料尚未載入完成");
+      return;
+    }
+    insertMatch({
+      adopter_id: userProfile.id,
+      pet_id: matchedPets[currentPetIndex]?.pet_id,
+      ai_report: report,
+      intro_message: intro,
+      line_id: lineId,
+      status: "pending",
+    });
+
+    insertPetDecision({
+      adopter_id: userProfile.id,
+      pet_id: matchedPets[currentPetIndex]?.pet_id,
+      decision: "like",
+    });
+
+    setCurrentPetIndex((prev) => prev + 1);
+    setShowReport(false);
+    setIsMatchComplete(true);
+  };
+
+  const passCurrentPet = async () => {
+    if (!userProfile || !matchedPets[currentPetIndex]?.pet_id) {
+      setErrorMessage("資料尚未載入完成");
+      return;
+    }
+    insertPetDecision({
+      adopter_id: userProfile.id,
+      pet_id: matchedPets[currentPetIndex]?.pet_id,
+      decision: "pass",
+    });
+    if (currentPetIndex === matchedPets.length - 1) {
+      setIsMatchComplete(true);
+      return;
+    }
+    setCurrentPetIndex((prev) => prev + 1);
+    setReport(null);
   };
 
   const { profileCompletionPercent, missingFields } = useMemo(() => {
@@ -141,47 +191,74 @@ function Explore() {
     };
   }, [userProfile]);
 
+  const isLastPet =
+    matchedPets.length > 0 && currentPetIndex === matchedPets.length - 1;
+
+  let card = null;
+  if (userProfile && profileCompletionPercent < 100) {
+    card = (
+      <ProfileReminderCard
+        percent={profileCompletionPercent}
+        missingFields={missingFields}
+        isUserProfileLoading={isUserProfileLoading}
+      />
+    );
+  } else if (userProfile && hasMatched && showReport) {
+    card = (
+      <MatchReport
+        report={report}
+        petName={matchedPets[currentPetIndex]?.name || ""}
+        likeCurrentPet={likeCurrentPet}
+        setShowReport={setShowReport}
+      />
+    );
+  } else if (userProfile && hasMatched && isMatchComplete) {
+    card = (
+      <MatchedCompleteCard
+        adopterName={userProfile.display_name || "領養人"}
+        avatarUrl={userProfile.avatar_url}
+      />
+    );
+  } else if (userProfile && hasMatched) {
+    card = (
+      <MatchedPetCard
+        pet={matchedPets[currentPetIndex]}
+        passCurrentPet={passCurrentPet}
+        analyzePetMatch={analyzePetMatch}
+        isAnalyzing={isAnalyzing}
+        lastPet={isLastPet}
+      />
+    );
+  } else if (userProfile) {
+    card = (
+      <ExploreCard
+        adopterName={userProfile.display_name || "領養人"}
+        avatarUrl={userProfile.avatar_url}
+        dailyTime={
+          companionshipLabel[
+            userProfile.profile_data?.dailyCompanionshipTime
+          ] || ""
+        }
+        onMatch={matchingPet}
+        isMatching={isMatching}
+      />
+    );
+  }
+
   return (
-    <div className="mx-auto mt-6 mb-10 max-w-lg space-y-4 px-4 sm:px-0">
-      {profileCompletionPercent < 100 && !hasMatched ? (
-        <ProfileReminderCard
-          percent={profileCompletionPercent}
-          missingFields={missingFields}
-          isUserProfileLoading={isUserProfileLoading}
-        />
-      ) : hasMatched ? (
-        showReport ? (
-          <MatchReport
-            report={report}
-            petName={matchedPets[currentPetIndex]?.name || ""}
-          />
-        ) : (
-          <MatchedPetCard
-            pet={matchedPets[currentPetIndex]}
-            onNext={() =>
-              setCurrentPetIndex((index) =>
-                matchedPets.length ? (index + 1) % matchedPets.length : 0,
-              )
-            }
-            onSelect={analyzePetMatch}
-          />
-        )
-      ) : (
-        <ExploreCard
-          adopterName={userProfile?.display_name || "領養人"}
-          avatarUrl={userProfile?.avatar_url}
-          dailyTime={
-            companionshipLabel[
-              userProfile?.profile_data?.dailyCompanionshipTime
-            ] || ""
-          }
-          onMatch={matchingPet}
-          isMatching={isMatching}
+    <>
+      <div className="mx-auto mt-6 mb-10 max-w-lg space-y-4 px-4 sm:px-0">
+        {card}
+      </div>
+      {errorMessage && (
+        <Popup
+          title="錯誤"
+          message={errorMessage}
+          onConfirm={() => setErrorMessage("")}
+          confirmText="確認"
         />
       )}
-
-      {errorMessage && <p className="text-sm text-rose-500">{errorMessage}</p>}
-    </div>
+    </>
   );
 }
 

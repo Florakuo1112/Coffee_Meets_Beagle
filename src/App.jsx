@@ -6,7 +6,7 @@ import {
   lazyRouteComponent,
 } from "@tanstack/react-router";
 
-import LoadingFallback from "./components/Loading";
+import LoadingFallback from "./components/LoadingFallBack";
 import Layout from "./layouts/Layout.jsx";
 
 function App() {

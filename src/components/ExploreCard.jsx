@@ -46,7 +46,7 @@ function ExploreCard({
       <div className="space-y-6 px-5 py-6 sm:px-8">
         <div className="text-center">
           <span className="inline-flex rounded-full bg-pink-50 px-3 py-1 text-xs font-semibold tracking-wide text-pink-600">
-            TODAY'S CURATED MATCH · 今日精選媒合
+            TODAY'S CURATED MATCH · 今日精選配對
           </span>
           <h2 className="mt-4 text-xl font-extrabold text-slate-800">
             {isMatching ? "AI 配對進行中…" : "讓 AI 為你尋找合拍毛孩"}
@@ -123,7 +123,7 @@ function ExploreCard({
         <button
           type="button"
           onClick={onMatch}
-          disabled={!onMatch}
+          disabled={isMatching}
           className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#F6339A] to-rose-400 py-3.5 text-base font-bold text-white shadow-md shadow-pink-500/30 transition hover:opacity-95 disabled:opacity-60"
         >
           <Sparkles className="h-4 w-4 fill-current" />

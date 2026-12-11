@@ -5,7 +5,7 @@ import { PencilSparkles } from "lucide-react";
 import useAuthQuery from "modules/authModules/hook";
 import petsModulesQuery from "modules/petsModules/hook";
 
-import LoadingFallback from "components/Loading";
+import LoadingFallback from "components/LoadingFallBack";
 import Popup from "components/Popup";
 import NoPhoto from "components/NoPhoto";
 

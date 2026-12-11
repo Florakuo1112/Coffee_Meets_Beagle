@@ -66,11 +66,46 @@ const useGetPetProfile = (petId) => {
   });
 };
 
+const useGetProfileByFosterId = (fosterId) => {
+  return useQuery({
+    queryKey: ["get", "profile", fosterId],
+    queryFn: async () => {
+      if (!fosterId) throw new Error("無 foster id");
+
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("*")
+        .eq("id", fosterId)
+        .single();
+
+      if (error) throw error;
+      return data;
+    },
+    enabled: Boolean(fosterId),
+  });
+};
+
+const useInsertPetDecision = () => {
+  return useMutation({
+    mutationFn: async ({ adopter_id, pet_id, decision, ...data }) => {
+      if (!adopter_id) throw new Error("無 adopter id");
+      if (!pet_id) throw new Error("無 pet id");
+      const { error } = await supabase
+        .from("pet_decisions")
+        .insert({ adopter_id, pet_id, decision, ...data });
+
+      if (error) throw error;
+    },
+  });
+};
+
 const petsModulesQuery = {
   insertPet: useInsertPet,
   updatePet: useUpdatePet,
   getPetsByFosterId: useGetPetsByFosterId,
   getPetProfile: useGetPetProfile,
+  getProfileByFosterId: useGetProfileByFosterId,
+  insertPetDecision: useInsertPetDecision,
 };
 
 export default petsModulesQuery;

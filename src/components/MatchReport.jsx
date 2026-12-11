@@ -11,6 +11,7 @@ import {
   Utensils,
   Wallet,
 } from "lucide-react";
+import SendLikePopUp from "components/SendLikePopUp";
 
 const SETUP_ITEM_LABELS = {
   vaccines: "核心疫苗",
@@ -41,9 +42,10 @@ function Card({ accent = false, children }) {
   );
 }
 
-function MatchReport({ report, petName }) {
+function MatchReport({ report, petName, likeCurrentPet, setShowReport }) {
   const [showSetupDetails, setShowSetupDetails] = useState(false);
-
+  const [showSendLikePopUp, setShowSendLikePopUp] = useState(false);
+  const [isLiked, setIsLiked] = useState(false);
   const isLowMatch = report.score < 6;
   const scorePercentage = Math.min(Math.max((report.score / 10) * 100, 0), 100);
   const radius = 34;
@@ -338,6 +340,32 @@ function MatchReport({ report, petName }) {
           </div>
         </div>
       </Card>
+
+      <div className="flex items-stretch gap-3">
+        <button
+          type="button"
+          onClick={() => setShowReport(false)}
+          disabled={!setShowReport}
+          className="flex flex-1 items-center justify-center rounded-full border border-slate-200 bg-white px-3 py-3 text-sm font-bold text-slate-600 transition hover:border-pink-200 hover:text-pink-500 disabled:opacity-60"
+        >
+          關閉
+        </button>
+        <button
+          type="button"
+          onClick={() => setShowSendLikePopUp(true)}
+          className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-full bg-pink-500 px-3 py-3 text-sm font-bold leading-tight text-white shadow-md shadow-pink-500/30 transition hover:bg-pink-600 disabled:opacity-60"
+        >
+          <span className="text-xs font-medium">🤍送出喜歡</span>
+        </button>
+      </div>
+
+      {showSendLikePopUp && (
+        <SendLikePopUp
+          closePopUp={() => setShowSendLikePopUp(false)}
+          likeCurrentPet={likeCurrentPet}
+          setIsLiked={setIsLiked(true)}
+        />
+      )}
     </div>
   );
 }

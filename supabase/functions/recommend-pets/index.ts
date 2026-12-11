@@ -214,10 +214,18 @@ function petView(pet: PetRow) {
   };
 }
 
-async function loadPets(species: string) {
+function getSupabaseConfig() {
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
-  const apiKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? Deno.env.get("SUPABASE_ANON_KEY");
-  if (!supabaseUrl || !apiKey) throw new Error("缺少 SUPABASE_URL 或 Supabase API key");
+  const apiKey =
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? Deno.env.get("SUPABASE_ANON_KEY");
+  if (!supabaseUrl || !apiKey) {
+    throw new Error("缺少 SUPABASE_URL 或 Supabase API key");
+  }
+  return { supabaseUrl, apiKey };
+}
+
+async function loadPets(species: string) {
+  const { supabaseUrl, apiKey } = getSupabaseConfig();
 
   const url = new URL("/rest/v1/pets_information", supabaseUrl);
   url.searchParams.set(
@@ -234,6 +242,28 @@ async function loadPets(species: string) {
   return (await response.json()) as PetRow[];
 }
 
+async function loadDecidedPetIds(adopterId: string) {
+  const { supabaseUrl, apiKey } = getSupabaseConfig();
+
+  const url = new URL("/rest/v1/pet_decisions", supabaseUrl);
+  url.searchParams.set("select", "pet_id");
+  url.searchParams.set("adopter_id", `eq.${adopterId}`);
+
+  const response = await fetch(url, {
+    headers: { apikey: apiKey, Authorization: `Bearer ${apiKey}` },
+  });
+  if (!response.ok) {
+    throw new Error(`讀取 pet_decisions 失敗：${await response.text()}`);
+  }
+
+  const rows = (await response.json()) as Array<{ pet_id?: string | null }>;
+  return new Set(
+    rows
+      .map((row) => row.pet_id)
+      .filter((petId): petId is string => Boolean(petId)),
+  );
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
@@ -241,13 +271,17 @@ Deno.serve(async (req) => {
     const { adopterProfile } = await req.json();
     if (!adopterProfile) return jsonResponse({ error: "缺少 adopterProfile" }, 400);
 
+    const adopterId = String(adopterProfile.id ?? "");
+    if (!adopterId) return jsonResponse({ error: "缺少 adopter id" }, 400);
+
     const profile = (adopterProfile.profile_data ?? adopterProfile) as Record<string, unknown>;
     const preferredSpecies = String(profile.preferredSpecies ?? "");
     const preferredAge = String(profile.preferredAge ?? "any");
 
-    const pets = (await loadPets(preferredSpecies)).filter((pet) =>
-      matchesPreferredAge(totalMonths(pet), preferredAge),
-    );
+    const decidedPetIds = await loadDecidedPetIds(adopterId);
+    const pets = (await loadPets(preferredSpecies))
+      .filter((pet) => matchesPreferredAge(totalMonths(pet), preferredAge))
+      .filter((pet) => !decidedPetIds.has(pet.id));
     const candidates = pets.map(petView);
     if (candidates.length === 0) return jsonResponse({ matches: [] });
 

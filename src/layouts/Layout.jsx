@@ -8,7 +8,7 @@ import {
 } from "@tanstack/react-query";
 import useAuthQuery from "modules/authModules/hook";
 import Header from "../components/Header.jsx";
-import Loading from "../components/Loading.jsx";
+import Loading from "../components/LoadingFallBack.jsx";
 
 function Layout() {
   const navigate = useNavigate();

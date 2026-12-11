@@ -1,7 +1,8 @@
-import { MessageCircle, Sparkles } from "lucide-react";
-import NoPhoto from "components/NoPhoto";
+import { CameraOff, MessageCircle, Sparkles } from "lucide-react";
+import LoadingFallback from "components/LoadingFallBack";
 import petsModulesQuery from "modules/petsModules/hook";
 import { petStyleTagLabel } from "types/labelTypes";
+import { regionLabel } from "types/labelTypes";
 
 const genderText = {
   male: "🧸男森",
@@ -57,20 +58,23 @@ function imagesOf(pet) {
 
 function PhotoThumb({ src, alt, emptyText }) {
   return (
-    <div className="aspect-square w-full overflow-hidden rounded-2xl border border-slate-200 bg-[#FAF7F5]">
+    <div className="flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-[#FAF7F5]">
       {src ? (
         <img src={src} alt={alt} className="h-full w-full object-cover" />
       ) : (
-        <NoPhoto text={emptyText} className="h-full w-full" />
+        <div className="flex flex-col items-center gap-1 px-1 text-center text-pink-400">
+          <CameraOff className="h-5 w-5" aria-hidden />
+          <span className="text-[11px] font-medium leading-tight">
+            {emptyText}
+          </span>
+        </div>
       )}
     </div>
   );
 }
 
-function locationOf(pet) {
-  return (
-    pet?.region || pet?.location || pet?.city || pet?.district || "尚未填寫"
-  );
+function locationOf(fosterProfile) {
+  return regionLabel[fosterProfile?.profile_data?.region] || "尚未填寫";
 }
 
 function weightOf(pet) {
@@ -99,10 +103,20 @@ function useMatchedPetProfile(petId) {
   return petsModulesQuery.getPetProfile(petId);
 }
 
-function MatchedPetCard({ pet, onNext, onSelect }) {
-  "use no memo";
+function useMatchedPetProfileByFosterId(fosterId) {
+  return petsModulesQuery.getProfileByFosterId(fosterId);
+}
 
-  const petId = pet?.pet_id || pet?.id;
+function MatchedPetCard({
+  pet,
+  passCurrentPet,
+  analyzePetMatch,
+  isAnalyzing,
+  lastPet,
+}) {
+  "use no memo";
+  console.log(pet);
+  const petId = pet?.pet_id;
   const {
     data: detail,
     isPending,
@@ -110,25 +124,38 @@ function MatchedPetCard({ pet, onNext, onSelect }) {
     error,
   } = useMatchedPetProfile(petId);
 
+  const { data: fosterProfile } = useMatchedPetProfileByFosterId(
+    detail?.foster_id,
+  );
+
   if (!pet) return null;
+  if (isAnalyzing) return <LoadingFallback />;
 
   const name = detail?.name || pet.name || "未命名";
   const quote = String(pet.headline || "").replace(/^「|」$/g, "");
+  const reason = String(pet.reason || "").replace(/^「|」$/g, "");
   const tags = tagsOf(detail?.personality);
   const images = imagesOf(detail);
   const speciesMark = detail?.species === "cat" ? "🐱" : "🐶";
+  const facts = [
+    ["⏲️ 體重", isPending ? "—" : weightOf(detail)],
+    ["🤔 絕育狀態", isPending ? "—" : neuterText(detail)],
+    ["📍 所在地區", isPending ? "—" : locationOf(fosterProfile)],
+  ];
 
   return (
     <section className="overflow-hidden rounded-[28px] border border-pink-100 bg-white shadow-lg shadow-pink-100">
-      <div className="px-5 py-6 sm:px-8">
+      <div className="h-2 w-full bg-gradient-to-r from-[#F6339A] via-pink-400 to-rose-300" />
+
+      <div className="@container space-y-5 px-5 py-6 sm:px-8">
         <div className="text-center">
           <span className="inline-flex items-center gap-1 rounded-full bg-pink-50 px-3 py-1 text-xs font-semibold text-pink-500">
             <Sparkles className="h-3.5 w-3.5" />
-            本次精選毛孩介紹
+            毛孩介紹
           </span>
         </div>
 
-        <div className="my-5 flex flex-col items-center text-center">
+        <div className="flex flex-col items-center text-center">
           <div className="grid w-full grid-cols-3 gap-2.5 sm:gap-4">
             <PhotoThumb
               src={images[0]}
@@ -147,48 +174,56 @@ function MatchedPetCard({ pet, onNext, onSelect }) {
             />
           </div>
 
-          <h2 className="mt-4 text-2xl font-extrabold tracking-wide text-slate-800">
+          <h2 className="mt-4 break-words text-2xl font-extrabold tracking-wide text-slate-800">
             {name}
           </h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm leading-relaxed text-slate-500">
             {isPending
               ? "正在讀取毛孩資料"
               : `${speciesMark} ${formatBreed(detail?.breed)} · ${genderText[detail?.gender] || "未知"} · ${ageText(detail)}`}
           </p>
         </div>
 
-        {quote && (
-          <p className="mt-5 rounded-2xl border border-dashed border-pink-300 bg-pink-50 px-4 py-3 text-center text-sm font-medium leading-relaxed text-pink-500">
-            「{quote}」
-          </p>
+        {(quote || reason) && (
+          <div className="rounded-2xl border border-dashed border-pink-300 bg-pink-50 px-4 py-3">
+            {quote && (
+              <p className=" text-center text-sm font-bold leading-relaxed text-pink-500">
+                「{quote}」
+              </p>
+            )}
+
+            {reason && (
+              <p className=" text-sm font-medium leading-relaxed text-pink-500">
+                {reason}
+              </p>
+            )}
+          </div>
         )}
 
         {isError ? (
-          <p className="mt-5 text-center text-sm text-rose-500">
+          <p className="text-center text-sm text-rose-500">
             {error?.message || "讀取毛孩資料失敗"}
           </p>
         ) : (
           <>
-            <div className="mt-5 grid grid-cols-3 gap-2.5">
-              {[
-                ["⏲️ 體重", isPending ? "—" : weightOf(detail)],
-                ["🤔 絕育狀態", isPending ? "—" : neuterText(detail)],
-                ["📍 所在地區", isPending ? "—" : locationOf(detail)],
-              ].map(([label, value]) => (
+            <dl className="grid gap-2 @min-[20rem]:grid-cols-3">
+              {facts.map(([label, value]) => (
                 <div
                   key={label}
-                  className="rounded-2xl bg-[#FAF7F5] px-2 py-3.5 text-center"
+                  className="flex items-center justify-between gap-3 rounded-2xl bg-[#FAF7F5] px-3 py-2.5 @min-[20rem]:flex-col @min-[20rem]:justify-center @min-[20rem]:px-2 @min-[20rem]:py-3 @min-[20rem]:text-center"
                 >
-                  <p className="text-xs text-slate-400">{label}</p>
-                  <p className="mt-1 text-sm font-extrabold text-slate-800">
+                  <dt className="text-xs leading-tight text-slate-400">
+                    {label}
+                  </dt>
+                  <dd className="text-sm font-extrabold leading-tight text-slate-800">
                     {value}
-                  </p>
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
 
             {tags.length > 0 && (
-              <div className="mt-4 flex flex-wrap justify-center gap-2">
+              <div className="flex flex-wrap justify-center gap-2">
                 {tags.map((tag) => (
                   <span
                     key={tag}
@@ -200,36 +235,34 @@ function MatchedPetCard({ pet, onNext, onSelect }) {
               </div>
             )}
 
-            <div className="mt-5">
+            <div>
               <h3 className="flex items-center gap-1.5 text-sm font-bold text-pink-500">
-                <MessageCircle className="h-4 w-4" />
-                關於 {name}
+                <MessageCircle className="h-4 w-4 shrink-0" />
+                <span className="min-w-0 break-words">關於 {name}</span>
               </h3>
-              <p className="mt-2 text-sm leading-7 text-slate-600">
-                {isPending
-                  ? "正在整理介紹"
-                  : detail?.bio?.trim() || pet.reason || "尚未填寫"}
+              <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-600">
+                {isPending ? "正在整理介紹" : detail?.bio?.trim() || "尚未填寫"}
               </p>
             </div>
           </>
         )}
 
-        <div className="mt-6 flex gap-3">
+        <div className="flex items-stretch gap-3">
           <button
             type="button"
-            onClick={onNext}
-            disabled={!onNext}
-            className="flex-1 rounded-full border border-slate-200 bg-white py-3 text-sm font-bold text-slate-600 transition hover:border-pink-200 hover:text-pink-500 disabled:opacity-60"
+            onClick={() => passCurrentPet(petId)}
+            disabled={!passCurrentPet || isAnalyzing || isPending || isError}
+            className="flex flex-1 items-center justify-center rounded-full border border-slate-200 bg-white px-3 py-3 text-sm font-bold text-slate-600 transition hover:border-pink-200 hover:text-pink-500 disabled:opacity-60"
           >
-            😢 看下一隻毛孩
+            {lastPet ? "🫶 結束配對" : "😢 看下一隻"}
           </button>
           <button
             type="button"
-            onClick={() => onSelect?.(detail || pet)}
-            disabled={isPending || isError}
-            className="flex-[1.6] rounded-full bg-pink-500 py-3 text-sm font-bold text-white shadow-md shadow-pink-500/30 transition hover:bg-pink-600 disabled:opacity-60"
+            onClick={() => analyzePetMatch(detail)}
+            disabled={!analyzePetMatch || isAnalyzing || isPending || isError}
+            className="flex min-w-0 flex-[1.6] flex-col items-center justify-center gap-0.5 rounded-full bg-pink-500 px-3 py-3 text-sm font-bold leading-tight text-white shadow-md shadow-pink-500/30 transition hover:bg-pink-600 disabled:opacity-60"
           >
-            🤍喜歡{name}，查看AI 評估報告
+            <span className="text-xs font-medium">查看 AI 評估報告</span>
           </button>
         </div>
       </div>
