@@ -117,7 +117,7 @@ function EditFosterProfile({ setIsEditing }) {
   if (isSaving) return <LoadingFallback />;
 
   return (
-    <div className="mx-auto mt-6 mb-10 max-w-lg px-4 sm:px-0">
+    <div className="mx-auto mt-6 pb-10 max-w-lg px-4 sm:px-0">
       <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-md">
         <div className="h-2 w-full bg-gradient-to-r from-[#F6339A] via-pink-400 to-rose-300" />
 

@@ -16,7 +16,7 @@ export default function Header({ onSignOut }) {
       onClick: () => navigate({ to: "/explore" }),
       isHot: true,
     },
-    { name: "緣分清單", onClick: () => navigate({ to: "/ai-match" }) },
+    { name: "緣分清單", onClick: () => navigate({ to: "/myLikes" }) },
   ];
 
   const fosterNavLinks = [
@@ -26,7 +26,7 @@ export default function Header({ onSignOut }) {
     },
     {
       name: "領養申請審核列表",
-      onClick: () => navigate({ to: "/foster-dashboard" }),
+      onClick: () => navigate({ to: "/view-submission" }),
     },
   ];
 

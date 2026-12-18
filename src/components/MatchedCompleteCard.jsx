@@ -37,7 +37,7 @@ function MatchedCompleteCard({ adopterName = "領養人", avatarUrl }) {
   const navigate = useNavigate();
   const onViewMatches = () => {
     navigate({
-      to: "/matches",
+      to: "/myLikes",
     });
   };
   return (

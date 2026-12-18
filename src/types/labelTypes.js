@@ -19,6 +19,12 @@ export const speciesLabel = Object.freeze({
   cat: "🐱貓貓",
 });
 
+export const genderLabel = Object.freeze({
+  male: "男森",
+  female: "女森",
+  unknown: "還不知道",
+});
+
 export const ageLabel = Object.freeze({
   baby: "萌萌幼寵 (Baby)",
   adult: "活力成寵 (Adult)",
@@ -130,4 +136,20 @@ export const profileLabel = Object.freeze({
   experienceYears: "領養寵物經驗",
   monthlyBudget: "每月預算",
   notes: "自我介紹或對毛孩的期望",
+});
+
+export const matchStatusLabel = Object.freeze({
+  pending: "⏳ 已送出申請",
+  considering: "💭 中途考慮中",
+  contacting: "💬 中途聯絡中",
+  rejected: "❌ 未通過",
+  adopted: "🏡 您已成功領養毛孩",
+});
+
+export const matchStatusFosterLabel = Object.freeze({
+  pending: "未處理",
+  considering: "考慮中",
+  contacting: "聯絡中",
+  rejected: "未通過",
+  adopted: "成功領養",
 });

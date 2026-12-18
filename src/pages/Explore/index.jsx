@@ -141,9 +141,13 @@ function Explore() {
       decision: "like",
     });
 
-    setCurrentPetIndex((prev) => prev + 1);
     setShowReport(false);
-    setIsMatchComplete(true);
+    if (currentPetIndex === matchedPets.length - 1) {
+      setIsMatchComplete(true);
+      return;
+    }
+    setCurrentPetIndex((prev) => prev + 1);
+    setReport(null);
   };
 
   const passCurrentPet = async () => {
@@ -247,7 +251,7 @@ function Explore() {
 
   return (
     <>
-      <div className="mx-auto mt-6 mb-10 max-w-lg space-y-4 px-4 sm:px-0">
+      <div className="mx-auto mt-6 pb-10 max-w-lg space-y-4 px-4 sm:px-0">
         {card}
       </div>
       {errorMessage && (

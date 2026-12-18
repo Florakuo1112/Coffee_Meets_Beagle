@@ -115,9 +115,16 @@ async function loadCatalog(species: string) {
 function selectProducts(products: CatalogProduct[], pet: Record<string, unknown>) {
   const months = petAgeMonths(pet);
   const breed = petBreed(pet);
-  return products
+  const selected = products
     .filter((product) => breedMatches(product.breed, breed) && matchesAge(product, months))
     .sort((a, b) => Number(b.min_age_months ?? 0) - Number(a.min_age_months ?? 0));
+  const selectedCodes = new Set(selected.map((product) => product.code));
+  const pairedWet = products.filter(
+    (product) =>
+      !selectedCodes.has(product.code) &&
+      selected.some((item) => item.recommended_wet_code === product.code),
+  );
+  return [...selected, ...pairedWet];
 }
 
 Deno.serve(async (req) => {
@@ -168,7 +175,7 @@ Deno.serve(async (req) => {
             ${ageMonths == null ? "資料沒有年齡，不要自己把歲數換算成月份。" : `${ageMonths} 個月（age 是歲，age_months 是另外的月數，已換成 age × 12 + age_months）`}
 
             【法國皇家產品資料】
-            這份名單已經依物種、月齡、品種篩過。月齡同時落在兩款產品時，選 min_age_months 較高的那款。
+            這份名單已經依物種、月齡、品種篩過。乾糧的 recommended_wet_code 若指向另一款產品，那款濕食也會附在名單裡。
             ${JSON.stringify(catalog, null, 2)}
 
             【各欄位撰寫與計算規範】
@@ -183,14 +190,20 @@ Deno.serve(async (req) => {
             - 評估毛孩每日所需互動與照護重點，直接對比領養人的每日可陪伴時間夠不夠用；如果不夠，給出具體可執行的調整建議（例如自動餵食器、下班後的集中放電時間）。
 
             3. 推薦法國皇家乾濕混合餵食方案（royal_canin_recommendation）：
-            - 只能推薦【法國皇家產品資料】裡的 code。禁止改寫成型號以外的系列名，也禁止拿資料裡沒有的包裝與價格。
-            - 名單是空的，或沒有 food_type 為 dry 的產品時，乾糧欄位寫「資料庫沒有符合這隻毛孩的乾糧」。沒有 food_type 為 wet 的餐包或罐時，濕食欄位同樣寫「資料庫沒有符合這隻毛孩的濕食」。
+            - 乾糧 1 到 2 款，濕食 1 到 2 款。只能用【法國皇家產品資料】裡的 code。禁止改寫成型號以外的系列名，也禁止拿資料裡沒有的包裝與價格。
+            - 第一款是最貼月齡、品種與照護狀況的主推薦。第二款只在真的有另一個合理選擇時才寫，例如品種配方對上通用配方，或照護配方對上同年齡的一般配方。不要為了湊滿 2 款硬選。
+            - 月齡同時落在兩款產品時，主推薦選 min_age_months 較高的那款，另一款可以放進第二順位。
+            - 濕食先看所選乾糧的 recommended_wet_code。代碼有對到名單裡的產品，那款就是第一款濕食。
+            - recommended_wet_code 是空的，或代碼不在這次名單裡：改從名單中 food_type 為 wet 的產品裡找。用月齡、品種，以及 care_notes、生物提到的腸胃、泌尿、體重、化毛、皮膚來選 1 款。仍然找不到才把濕食留空，不要寫一筆「沒有符合」的假產品。
+            - 兩款乾糧各自有 recommended_wet_code 時，濕食最多仍是 2 款，不要重複同一個 code。
+            - 名單沒有 food_type 為 dry 的產品時，dry_foods 留空陣列。沒有任何可用濕食時，wet_foods 留空陣列。
             - 品種不是「不限」、而且和毛孩品種相同的產品，優先於「不限」。
             - 毛孩已絕育：同一年齡層裡，優先名稱或 age_description 含「絕育」的產品。未絕育：不要選寫明只給絕育後使用的產品。
             - 有 care_notes 或生物提到腸胃、泌尿、體重、化毛、皮膚時，優先名稱或 features 對得上的產品。對不上就用該年齡的一般產品，不要為了對症狀另外編一款。
-            - 月齡小於 1，而且名單有 BCM 或 BDM：這時改推薦該奶粉。份量只用 feeding_guide 的每餐毫升與每日餐數，dry_food 欄位寫這款奶粉，wet_food 欄位寫「此月齡用奶粉，不排濕食餐包」。不要把奶粉當成一餐一包。
+            - 月齡小於 1，而且名單有 BCM 或 BDM：這時只推薦該奶粉，放在 dry_foods。份量只用 feeding_guide 的每餐毫升與每日餐數。wet_foods 留空陣列。不要把奶粉當成一餐一包。
             - 月齡已有乾糧時，不要推薦 BCM、BDM。
             - 「乾濕混合餵食」是不同餐次交替：一餐乾糧、一餐濕食。禁止寫同一餐拌在一起，禁止半包、1/2 包、2+1/2 包。濕食一餐就是 1 整包。
+            - 每日餵食計畫只用第一款乾糧和第一款濕食。第二款在 reason 裡說明它是替代選擇。
             - 乾糧克數只准抄所選乾糧的 feeding_guide。用最接近毛孩體重的那一列；有 body_condition 而毛孩沒有體態資料時用「理想」。有活動量欄位而沒有活動量資料時用「活動量低/絕育」。
             - feeding_guide.mixed_feeding 若寫 0.5 包或帶分數，不要照抄。每日濕食用 1 整包，乾糧克數用同一列的 daily_dry_g。那一列沒有乾糧克數時，用 dry_only 最接近體重的理想克數。
             - 價格只准用該產品 packages 的 weight_g、price_twd、package_type。packages 可能是陣列，也可能是單筆物件。寫成「2kg NT$ 918」這種確定價格，不要寫區間。
@@ -200,7 +213,7 @@ Deno.serve(async (req) => {
             - 估算領養初期一次性硬體與醫療花費（新台幣），細項需包含：核心疫苗、絕育手術（依毛孩性別明確區分公/母費用差異；若資料顯示已絕育則標註 NT$ 0 並說明已絕育）、貓砂盆/便盆、外出籠、抓板/玩具、基礎體內外驅蟲藥，並給出總計區間。
 
             5. 每月預估開銷（monthly_expenses）：
-            - 乾飼料與濕食必須分開算，而且只能用第 3 點選中的那兩款產品的 packages 價格。
+            - 乾飼料與濕食必須分開算，而且只用第 3 點的第一款乾糧和第一款濕食。第二款是替代選項，不要把兩款價錢加在一起。
             - 每月乾糧 = 每日乾糧克數 × 30 ÷ 所選包裝公克 × 該包裝 price_twd。
             - 每月濕食 = 單包 price_twd × 每日整包數 × 30。沒有推薦濕食時這欄寫 NT$ 0。
             - 再加上貓砂（或尿布墊）與日常耗材，列出明細與每月總計區間。
@@ -247,24 +260,37 @@ Deno.serve(async (req) => {
           royal_canin_recommendation: {
             type: Type.OBJECT,
             properties: {
-              dry_food_name: { type: Type.STRING, description: "資料庫乾糧的 name 與 code。沒有符合產品時寫資料庫沒有符合這隻毛孩的乾糧" },
-              dry_food_price: { type: Type.STRING, description: "該乾糧 packages 的公克與 price_twd，不要自創區間" },
-              wet_food_name: { type: Type.STRING, description: "資料庫濕食的 name 與 code。沒有符合產品時寫資料庫沒有符合這隻毛孩的濕食" },
-              wet_food_price: { type: Type.STRING, description: "該濕食 packages 的公克、package_type 與 price_twd" },
-              reason: { type: Type.STRING, description: "為什麼選這兩個 code，必須引用 age_description 或 features" },
+              dry_foods: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    name: { type: Type.STRING, description: "乾糧的 name 與 code" },
+                    price: { type: Type.STRING, description: "該乾糧 packages 的公克與 price_twd，不要自創區間" },
+                  },
+                  required: ["name", "price"],
+                },
+                description: "1 到 2 款乾糧。沒有符合產品時留空陣列",
+              },
+              wet_foods: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    name: { type: Type.STRING, description: "濕食的 name 與 code。優先使用乾糧的 recommended_wet_code" },
+                    price: { type: Type.STRING, description: "該濕食 packages 的公克、package_type 與 price_twd" },
+                  },
+                  required: ["name", "price"],
+                },
+                description: "1 到 2 款濕食。沒有符合產品時留空陣列",
+              },
+              reason: { type: Type.STRING, description: "為什麼選這些 code。有 recommended_wet_code 要註明濕食是依這個代碼搭配；沒有代碼時說明是依月齡、品種或照護狀況從名單挑的。必須引用 age_description 或 features" },
               daily_mixed_feeding_plan: {
                 type: Type.STRING,
-                description: "分餐計畫。濕食只能整包。乾糧克數必須來自 feeding_guide",
+                description: "只用第一款乾糧和第一款濕食的分餐計畫。濕食只能整包。乾糧克數必須來自 feeding_guide",
               },
             },
-            required: [
-              "dry_food_name",
-              "dry_food_price",
-              "wet_food_name",
-              "wet_food_price",
-              "reason",
-              "daily_mixed_feeding_plan",
-            ],
+            required: ["dry_foods", "wet_foods", "reason", "daily_mixed_feeding_plan"],
           },
           initial_setup_cost: {
             type: Type.OBJECT,

@@ -1,8 +1,11 @@
-import { CameraOff, MessageCircle, Sparkles } from "lucide-react";
+import { CameraOff, ClipboardList, MessageCircle, Sparkles } from "lucide-react";
 import LoadingFallback from "components/LoadingFallBack";
 import petsModulesQuery from "modules/petsModules/hook";
-import { petStyleTagLabel } from "types/labelTypes";
-import { regionLabel } from "types/labelTypes";
+import {
+  adopterRequirementsLabel,
+  petStyleTagLabel,
+  regionLabel,
+} from "types/labelTypes";
 
 const genderText = {
   male: "🧸男森",
@@ -56,19 +59,10 @@ function imagesOf(pet) {
       : [];
 }
 
-function PhotoThumb({ src, alt, emptyText }) {
+function ExtraPhoto({ src, alt }) {
   return (
-    <div className="flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-[#FAF7F5]">
-      {src ? (
-        <img src={src} alt={alt} className="h-full w-full object-cover" />
-      ) : (
-        <div className="flex flex-col items-center gap-1 px-1 text-center text-pink-400">
-          <CameraOff className="h-5 w-5" aria-hidden />
-          <span className="text-[11px] font-medium leading-tight">
-            {emptyText}
-          </span>
-        </div>
-      )}
+    <div className="h-28 overflow-hidden rounded-2xl border border-[#ecdfce] bg-[#faf5f0]">
+      <img src={src} alt={alt} className="h-full w-full object-cover" />
     </div>
   );
 }
@@ -134,8 +128,18 @@ function MatchedPetCard({
   const name = detail?.name || pet.name || "未命名";
   const quote = String(pet.headline || "").replace(/^「|」$/g, "");
   const reason = String(pet.reason || "").replace(/^「|」$/g, "");
+  const requirementKeys = Array.isArray(
+    fosterProfile?.profile_data?.requirements,
+  )
+    ? fosterProfile.profile_data.requirements
+    : [];
   const tags = tagsOf(detail?.personality);
   const images = imagesOf(detail);
+  const extraImages = [
+    { src: images[1], alt: `${name}正面照` },
+    { src: images[2], alt: `${name}側面照` },
+  ].filter((item) => item.src);
+  const hasCover = Boolean(images[0]);
   const speciesMark = detail?.species === "cat" ? "🐱" : "🐶";
   const facts = [
     ["⏲️ 體重", isPending ? "—" : weightOf(detail)],
@@ -143,57 +147,82 @@ function MatchedPetCard({
     ["📍 所在地區", isPending ? "—" : locationOf(fosterProfile)],
   ];
 
-  return (
-    <section className="overflow-hidden rounded-[28px] border border-pink-100 bg-white shadow-lg shadow-pink-100">
-      <div className="h-2 w-full bg-gradient-to-r from-[#F6339A] via-pink-400 to-rose-300" />
+  const meta = isPending
+    ? "正在讀取毛孩資料"
+    : `${speciesMark} ${formatBreed(detail?.breed)} · ${genderText[detail?.gender] || "未知"} · ${ageText(detail)}`;
 
-      <div className="@container space-y-5 px-5 py-6 sm:px-8">
-        <div className="text-center">
-          <span className="inline-flex items-center gap-1 rounded-full bg-pink-50 px-3 py-1 text-xs font-semibold text-pink-500">
+  return (
+    <section className="overflow-hidden rounded-[28px] border border-[#ecdfce] bg-white shadow-lg">
+      <div className="relative aspect-[5/4] w-full overflow-hidden bg-[#faf5f0] sm:aspect-[16/10]">
+        {hasCover ? (
+          <img
+            src={images[0]}
+            alt={`${name}大頭照`}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        ) : (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 pb-16 text-[#d08431]">
+            <CameraOff className="h-8 w-8" aria-hidden />
+            <span className="text-sm font-medium">尚無照片</span>
+          </div>
+        )}
+        <div
+          className={`absolute inset-x-0 bottom-0 px-5 pb-4 pt-16 sm:px-8 ${
+            hasCover
+              ? "bg-gradient-to-t from-black/75 via-black/40 to-transparent"
+              : ""
+          }`}
+        >
+          <span
+            className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${
+              hasCover
+                ? "bg-white/90 text-[#d08431]"
+                : "border border-[#dfb585] bg-[#faf5f0] text-[#d08431]"
+            }`}
+          >
             <Sparkles className="h-3.5 w-3.5" />
             毛孩介紹
           </span>
-        </div>
-
-        <div className="flex flex-col items-center text-center">
-          <div className="grid w-full grid-cols-3 gap-2.5 sm:gap-4">
-            <PhotoThumb
-              src={images[0]}
-              alt={`${name}大頭照`}
-              emptyText="尚無照片"
-            />
-            <PhotoThumb
-              src={images[1]}
-              alt={`${name}正面照`}
-              emptyText="尚無正面照"
-            />
-            <PhotoThumb
-              src={images[2]}
-              alt={`${name}側面照`}
-              emptyText="尚無側面照"
-            />
-          </div>
-
-          <h2 className="mt-4 break-words text-2xl font-extrabold tracking-wide text-slate-800">
+          <h2
+            className={`mt-2 break-words text-2xl font-extrabold tracking-wide ${
+              hasCover ? "text-white" : "text-slate-800"
+            }`}
+          >
             {name}
           </h2>
-          <p className="mt-1 text-sm leading-relaxed text-slate-500">
-            {isPending
-              ? "正在讀取毛孩資料"
-              : `${speciesMark} ${formatBreed(detail?.breed)} · ${genderText[detail?.gender] || "未知"} · ${ageText(detail)}`}
+          <p
+            className={`mt-1 text-sm leading-relaxed ${
+              hasCover ? "text-white/85" : "text-slate-500"
+            }`}
+          >
+            {meta}
           </p>
         </div>
+      </div>
+
+      <div className="@container space-y-5 px-5 py-6 sm:px-8">
+        {extraImages.length > 0 && (
+          <div
+            className={
+              extraImages.length > 1 ? "grid grid-cols-2 gap-2.5" : "grid"
+            }
+          >
+            {extraImages.map((item) => (
+              <ExtraPhoto key={item.alt} src={item.src} alt={item.alt} />
+            ))}
+          </div>
+        )}
 
         {(quote || reason) && (
-          <div className="rounded-2xl border border-dashed border-pink-300 bg-pink-50 px-4 py-3">
+          <div className="rounded-2xl border border-[#dfb585] bg-[#faf5f0] px-4 py-3">
             {quote && (
-              <p className=" text-center text-sm font-bold leading-relaxed text-pink-500">
+              <p className="text-center text-sm font-bold leading-relaxed text-[#d08431]">
                 「{quote}」
               </p>
             )}
 
             {reason && (
-              <p className=" text-sm font-medium leading-relaxed text-pink-500">
+              <p className="mt-1 text-sm font-medium leading-relaxed text-slate-700">
                 {reason}
               </p>
             )}
@@ -227,7 +256,7 @@ function MatchedPetCard({
                 {tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-pink-200 px-3 py-1 text-sm font-medium text-pink-500"
+                    className="rounded-full border border-[#dfb585] bg-[#faf5f0] px-3 py-1 text-sm font-medium text-[#d08431]"
                   >
                     {tag}
                   </span>
@@ -236,13 +265,42 @@ function MatchedPetCard({
             )}
 
             <div>
-              <h3 className="flex items-center gap-1.5 text-sm font-bold text-pink-500">
+              <h3 className="flex items-center gap-1.5 text-sm font-bold text-[#d08431]">
                 <MessageCircle className="h-4 w-4 shrink-0" />
                 <span className="min-w-0 break-words">關於 {name}</span>
               </h3>
               <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-600">
                 {isPending ? "正在整理介紹" : detail?.bio?.trim() || "尚未填寫"}
               </p>
+            </div>
+
+            <div className="w-full border-t border-dashed border-[#dfb585]" />
+
+            <div>
+              <h3 className="flex items-center gap-1.5 text-sm font-bold text-[#d08431]">
+                <ClipboardList className="h-4 w-4 shrink-0" />
+                <span className="min-w-0 break-words">中途的飼養要求</span>
+              </h3>
+              {isPending ? (
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  正在整理要求
+                </p>
+              ) : requirementKeys.length === 0 ? (
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  尚未填寫
+                </p>
+              ) : (
+                <ul className="mt-2 space-y-1.5">
+                  {requirementKeys.map((requirement) => (
+                    <li
+                      key={requirement}
+                      className="text-sm leading-relaxed text-slate-600"
+                    >
+                      ✓ {adopterRequirementsLabel[requirement] || requirement}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </>
         )}
@@ -252,7 +310,7 @@ function MatchedPetCard({
             type="button"
             onClick={() => passCurrentPet(petId)}
             disabled={!passCurrentPet || isAnalyzing || isPending || isError}
-            className="flex flex-1 items-center justify-center rounded-full border border-slate-200 bg-white px-3 py-3 text-sm font-bold text-slate-600 transition hover:border-pink-200 hover:text-pink-500 disabled:opacity-60"
+            className="flex flex-1 items-center justify-center rounded-full border border-slate-200 bg-white px-3 py-3 text-sm font-bold text-slate-600 transition hover:border-[#dfb585] hover:text-[#d08431] disabled:opacity-60"
           >
             {lastPet ? "🫶 結束配對" : "😢 看下一隻"}
           </button>

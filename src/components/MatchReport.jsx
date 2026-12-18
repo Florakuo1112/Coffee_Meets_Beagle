@@ -31,18 +31,38 @@ function SectionTitle({ icon: Icon, children }) {
   );
 }
 
-function Card({ accent = false, children }) {
+function Card({ children }) {
   return (
     <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-md">
-      {accent && (
-        <div className="h-2 w-full bg-gradient-to-r from-[#F6339A] via-pink-400 to-rose-300" />
-      )}
       <div className="space-y-4 p-6 sm:p-8">{children}</div>
     </section>
   );
 }
 
-function MatchReport({ report, petName, likeCurrentPet, setShowReport }) {
+function foodList(items, fallbackName, fallbackPrice) {
+  if (Array.isArray(items) && items.length) {
+    return items
+      .filter((item) => item?.name || item?.price)
+      .slice(0, 2)
+      .map((item) => ({ name: item.name || "", price: item.price || "" }));
+  }
+  if (fallbackName) return [{ name: fallbackName, price: fallbackPrice || "" }];
+  return [];
+}
+
+function isUnavailableFood(food) {
+  const name = food?.name || "";
+  return !name || name.includes("沒有符合") || name.includes("不排濕食");
+}
+
+function MatchReport({
+  report,
+  petName,
+  likeCurrentPet,
+  setShowReport,
+  hideLike = false,
+  closeLabel = hideLike ? "返回緣分清單" : "關閉",
+}) {
   const [showSetupDetails, setShowSetupDetails] = useState(false);
   const [showSendLikePopUp, setShowSendLikePopUp] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
@@ -53,14 +73,21 @@ function MatchReport({ report, petName, likeCurrentPet, setShowReport }) {
   const strokeDashoffset =
     circumference - (scorePercentage / 100) * circumference;
 
-  const hasNoWetFood =
-    !report.royal_canin_recommendation.wet_food_name ||
-    report.royal_canin_recommendation.wet_food_name.includes("沒有符合") ||
-    report.royal_canin_recommendation.wet_food_price === "NT$ 0";
+  const recommendation = report.royal_canin_recommendation ?? {};
+  const dryFoods = foodList(
+    recommendation.dry_foods,
+    recommendation.dry_food_name,
+    recommendation.dry_food_price,
+  );
+  const wetFoods = foodList(
+    recommendation.wet_foods,
+    recommendation.wet_food_name,
+    recommendation.wet_food_price,
+  ).filter((food) => !isUnavailableFood(food) && food.price !== "NT$ 0");
 
   return (
     <div className="w-full space-y-5">
-      <Card accent>
+      <Card>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
@@ -81,7 +108,7 @@ function MatchReport({ report, petName, likeCurrentPet, setShowReport }) {
                 cx="42"
                 cy="42"
                 r={radius}
-                stroke={isLowMatch ? "#e5e5e5" : "#ffe3f1"}
+                stroke={isLowMatch ? "#e5e5e5" : "#fce7f3"}
                 strokeWidth="7"
                 fill="transparent"
               />
@@ -89,7 +116,7 @@ function MatchReport({ report, petName, likeCurrentPet, setShowReport }) {
                 cx="42"
                 cy="42"
                 r={radius}
-                stroke={isLowMatch ? "#94a3b8" : "#f6339a"}
+                stroke={isLowMatch ? "#94a3b8" : "#F6339A"}
                 strokeWidth="7"
                 strokeDasharray={circumference}
                 strokeDashoffset={strokeDashoffset}
@@ -156,7 +183,7 @@ function MatchReport({ report, petName, likeCurrentPet, setShowReport }) {
       <Card>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <SectionTitle icon={HeartHandshake}>照護與陪伴需求</SectionTitle>
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-pink-200 bg-pink-50 px-3 py-1 text-sm font-medium text-pink-600">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-pink-300 bg-[#faf5f0] px-3 py-1 text-sm font-medium text-pink-600">
             <Clock className="h-3.5 w-3.5" />
             每日 {report.care_companionship.daily_hours_needed}
           </span>
@@ -168,7 +195,7 @@ function MatchReport({ report, petName, likeCurrentPet, setShowReport }) {
           {report.care_companionship.care_focus_tags.map((tag, idx) => (
             <span
               key={idx}
-              className="rounded-full border border-pink-200 bg-pink-50 px-3 py-1 text-sm font-medium text-pink-600"
+              className="rounded-full border border-pink-300 bg-[#faf5f0] px-3 py-1 text-sm font-medium text-pink-600"
             >
               {tag}
             </span>
@@ -187,39 +214,47 @@ function MatchReport({ report, petName, likeCurrentPet, setShowReport }) {
           </span>
         </div>
 
-        <div
-          className={`grid gap-3 ${hasNoWetFood ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2"}`}
-        >
-          <div className="rounded-2xl border border-slate-200 bg-[#FAF7F5] p-3">
-            <p className="text-sm font-medium text-slate-500">推薦乾糧</p>
-            <p className="mt-1 text-sm font-bold text-slate-800">
-              {report.royal_canin_recommendation.dry_food_name}
-            </p>
-            <p className="mt-1 text-sm font-semibold text-pink-600">
-              {report.royal_canin_recommendation.dry_food_price}
-            </p>
-          </div>
-
-          {!hasNoWetFood && (
-            <div className="rounded-2xl border border-slate-200 bg-[#FAF7F5] p-3">
-              <p className="text-sm font-medium text-slate-500">搭配濕食</p>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {dryFoods.map((food, index) => (
+            <div
+              key={`dry-${food.name}`}
+              className="rounded-2xl border border-[#ecdfce] bg-[#faf5f0] p-3"
+            >
+              <p className="text-sm font-medium text-slate-500">
+                {dryFoods.length > 1 ? `推薦乾糧 ${index + 1}` : "推薦乾糧"}
+              </p>
               <p className="mt-1 text-sm font-bold text-slate-800">
-                {report.royal_canin_recommendation.wet_food_name}
+                {food.name}
               </p>
               <p className="mt-1 text-sm font-semibold text-pink-600">
-                {report.royal_canin_recommendation.wet_food_price}
+                {food.price}
               </p>
             </div>
-          )}
+          ))}
+
+          {wetFoods.map((food, index) => (
+            <div
+              key={`wet-${food.name}`}
+              className="rounded-2xl border border-[#ecdfce] bg-[#faf5f0] p-3"
+            >
+              <p className="text-sm font-medium text-slate-500">
+                {wetFoods.length > 1 ? `搭配濕食 ${index + 1}` : "搭配濕食"}
+              </p>
+              <p className="mt-1 text-sm font-bold text-slate-800">
+                {food.name}
+              </p>
+              <p className="mt-1 text-sm font-semibold text-pink-600">
+                {food.price}
+              </p>
+            </div>
+          ))}
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-[#FAF7F5] p-3 text-sm leading-relaxed text-slate-800">
           <p className="font-medium text-slate-500">每日餵食計畫</p>
-          <p className="mt-1">
-            {report.royal_canin_recommendation.daily_mixed_feeding_plan}
-          </p>
+          <p className="mt-1">{recommendation.daily_mixed_feeding_plan}</p>
           <div className="my-3 w-full border-t border-dashed border-pink-300" />
-          <p>{report.royal_canin_recommendation.reason}</p>
+          <p>{recommendation.reason}</p>
         </div>
       </Card>
 
@@ -331,7 +366,7 @@ function MatchReport({ report, petName, likeCurrentPet, setShowReport }) {
                 {report.medical_and_health_reserve.sudden_illness_cost_estimate}
               </p>
             </div>
-            <div className="flex items-start gap-2 rounded-2xl border border-pink-200 bg-pink-50 p-3 font-medium text-pink-600">
+            <div className="flex items-start gap-2 rounded-2xl border border-pink-300 bg-[#faf5f0] p-3 font-medium text-pink-600">
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
                 {report.medical_and_health_reserve.recommended_emergency_fund}
@@ -346,24 +381,26 @@ function MatchReport({ report, petName, likeCurrentPet, setShowReport }) {
           type="button"
           onClick={() => setShowReport(false)}
           disabled={!setShowReport}
-          className="flex flex-1 items-center justify-center rounded-full border border-slate-200 bg-white px-3 py-3 text-sm font-bold text-slate-600 transition hover:border-pink-200 hover:text-pink-500 disabled:opacity-60"
+          className="flex flex-1 items-center justify-center rounded-full border border-slate-200 bg-white px-3 py-3 text-sm font-bold text-slate-600 transition hover:border-pink-300 hover:text-pink-600 disabled:opacity-60"
         >
-          關閉
+          {closeLabel}
         </button>
-        <button
-          type="button"
-          onClick={() => setShowSendLikePopUp(true)}
-          className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-full bg-pink-500 px-3 py-3 text-sm font-bold leading-tight text-white shadow-md shadow-pink-500/30 transition hover:bg-pink-600 disabled:opacity-60"
-        >
-          <span className="text-xs font-medium">🤍送出喜歡</span>
-        </button>
+        {!hideLike && (
+          <button
+            type="button"
+            onClick={() => setShowSendLikePopUp(true)}
+            className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-full bg-pink-500 px-3 py-3 text-sm font-bold leading-tight text-white shadow-md shadow-pink-500/30 transition hover:bg-pink-600 disabled:opacity-60"
+          >
+            <span className="text-xs font-medium">🤍送出喜歡</span>
+          </button>
+        )}
       </div>
 
       {showSendLikePopUp && (
         <SendLikePopUp
           closePopUp={() => setShowSendLikePopUp(false)}
           likeCurrentPet={likeCurrentPet}
-          setIsLiked={setIsLiked(true)}
+          setIsLiked={() => setIsLiked(true)}
         />
       )}
     </div>

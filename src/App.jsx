@@ -32,8 +32,18 @@ function App() {
     }),
     createRoute({
       getParentRoute: () => rootRoute,
+      path: "/view-submission",
+      component: lazyRouteComponent(() => import("./pages/ViewSubmission")),
+    }),
+    createRoute({
+      getParentRoute: () => rootRoute,
       path: "/explore",
       component: lazyRouteComponent(() => import("./pages/Explore")),
+    }),
+    createRoute({
+      getParentRoute: () => rootRoute,
+      path: "/myLikes",
+      component: lazyRouteComponent(() => import("./pages/MyLikes")),
     }),
     createRoute({
       getParentRoute: () => rootRoute,

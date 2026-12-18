@@ -276,7 +276,7 @@ function ViewMyPet({ onCreate, onEdit }) {
   }
 
   return (
-    <div className="mx-auto mt-6 mb-10 max-w-lg space-y-5 px-4 sm:px-0">
+    <div className="mx-auto mt-6 pb-10 max-w-lg space-y-5 px-4 sm:px-0">
       <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-md">
         <div className="h-2 w-full bg-gradient-to-r from-[#F6339A] via-pink-400 to-rose-300" />
         <div className="space-y-4 p-6 sm:p-8">
